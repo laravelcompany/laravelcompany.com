@@ -4,23 +4,23 @@ import { Icon } from "astro-icon/components";
 
 const privacyCertifications = [
   {
-    title: "GDPR Compliant",
-    description: "Full compliance with EU General Data Protection Regulation requirements for data processing.",
+    title: "GDPR Training",
+    description: "Stefan Bogdanescu took a data protection exam in 2020. This is an individual exam, not a company certification.",
     icon: "ph:user-check-duotone"
   },
   {
-    title: "EuroPriSe Certified",
-    description: "Products certified by European Privacy Seal for privacy compliance and data protection.",
+    title: "No Company Certification",
+    description: "This page does not claim a EuroPriSe seal or any other company-level privacy certification.",
     icon: "ph:seal-check-duotone"
   },
   {
-    title: "EDPB Aligned",
-    description: "Practices aligned with European Data Protection Board guidelines and recommendations.",
+    title: "EDPB Guidance",
+    description: "We read and follow European Data Protection Board guidance when we design data handling for a project.",
     icon: "ph:scales-duotone"
   },
   {
     title: "Data Processing Agreement",
-    description: "Standard DPA available for all enterprise clients with GDPR-compliant processing terms.",
+    description: "We can agree a Data Processing Agreement with a client on request.",
     icon: "ph:file-lock-duotone"
   }
 ];
@@ -63,8 +63,8 @@ const commitments = [
 ---
 
 <Layout
-  title="GDPR & EuroPriSe Certified Data Processor"
-  description="EuroPriSe certified and GDPR compliant data processor. EDPB-aligned data handling for EU public sector organizations. DPA available."
+  title="GDPR & Data Privacy | Laravel Company"
+  description="How Laravel Company approaches GDPR and data privacy on client projects. Stefan Bogdanescu took a data protection exam in 2020. DPA available on request."
 >
   <section class="pt-20 pb-12 md:pt-28 md:pb-16">
     <div class="container-custom">
@@ -81,14 +81,14 @@ const commitments = [
           GDPR & <span class="gradient-text">Data Privacy</span>
         </h1>
         <p class="mt-6 text-xl text-white/70">
-          As a GDPR compliant data processor with EuroPriSe-aligned practices, we help public sector organizations meet their data protection obligations. Our EDPB-aligned processes ensure your sensitive data is handled with the highest privacy standards.
+          We build software that handles personal data, and we design it with GDPR in mind. Stefan Bogdanescu took a data protection exam in 2020. We do not claim a company-level privacy certification.
         </p>
         <div class="mt-8 flex flex-wrap gap-4">
           <a href="/contact/" class="btn btn-primary">
             Request DPA
           </a>
           <a href="/compliance/" class="btn bg-white/10 border border-white/20 text-white hover:bg-white/20">
-            View All Certifications
+            Compliance overview
           </a>
         </div>
       </div>
@@ -101,19 +101,19 @@ const commitments = [
         <div class="flex flex-wrap gap-6 justify-center">
           <div class="glass-card px-6 py-4 flex items-center gap-3">
             <Icon name="ph:user-check-duotone" class="w-6 h-6 text-violet-400" />
-            <span class="font-medium text-white">GDPR Compliant</span>
+            <span class="font-medium text-white">GDPR-Aware Design</span>
           </div>
           <div class="glass-card px-6 py-4 flex items-center gap-3">
             <Icon name="ph:seal-check-duotone" class="w-6 h-6 text-blue-400" />
-            <span class="font-medium text-white">EuroPriSe Aligned</span>
+            <span class="font-medium text-white">Data Protection Exam (2020)</span>
           </div>
           <div class="glass-card px-6 py-4 flex items-center gap-3">
             <Icon name="ph:scales-duotone" class="w-6 h-6 text-amber-400" />
-            <span class="font-medium text-white">EDPB Aligned</span>
+            <span class="font-medium text-white">EDPB Guidance Followed</span>
           </div>
           <div class="glass-card px-6 py-4 flex items-center gap-3">
             <Icon name="ph:file-lock-duotone" class="w-6 h-6 text-green-400" />
-            <span class="font-medium text-white">DPA Available</span>
+            <span class="font-medium text-white">DPA On Request</span>
           </div>
         </div>
       </div>
@@ -124,7 +124,7 @@ const commitments = [
     <div class="container-custom">
       <div class="max-w-4xl mx-auto">
         <h2 class="text-3xl font-bold mb-8 text-center animate-on-scroll">
-          Our Privacy Certifications & Alignment
+          Our Privacy Approach
         </h2>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -195,7 +195,7 @@ const commitments = [
         <div class="glass-card p-8 border-payflo-purple/30 animate-on-scroll">
           <h3 class="text-xl font-bold text-white mb-4">Data Processing Agreement (DPA)</h3>
           <p class="text-white/70 mb-4">
-            We provide comprehensive Data Processing Agreements for all enterprise clients that include:
+            On request we can agree a Data Processing Agreement with a client. It would cover:
           </p>
           <ul class="space-y-3">
             <li class="flex items-start gap-3">
@@ -228,16 +228,16 @@ const commitments = [
     <div class="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-10"></div>
     <div class="container-custom relative">
       <div class="max-w-3xl mx-auto text-center animate-on-scroll">
-        <h2 class="text-3xl md:text-4xl font-bold">Need a GDPR Compliant Data Processor?</h2>
+        <h2 class="text-3xl md:text-4xl font-bold">Questions About Data Protection?</h2>
         <p class="mt-6 text-xl opacity-90">
-          Our team can provide our DPA, answer privacy questions, or discuss specific data protection requirements for your project.
+          Contact us to ask for a DPA, raise privacy questions, or discuss the data protection requirements of your project.
         </p>
         <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
           <a href="/contact/" class="btn bg-white text-payflo-purple hover:bg-opacity-90">
             Request DPA
           </a>
           <a href="/compliance/" class="btn bg-white/10 border border-white/20 text-white hover:bg-white/20">
-            View All Certifications
+            Compliance overview
           </a>
         </div>
       </div>
@@ -248,16 +248,12 @@ const commitments = [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "GDPR & EuroPriSe Certified Data Processor",
-      "description": "EuroPriSe certified and GDPR compliant data processor. EDPB-aligned data handling for EU public sector organizations. DPA available.",
+      "name": "GDPR & Data Privacy | Laravel Company",
+      "description": "How Laravel Company approaches GDPR and data privacy on client projects. Stefan Bogdanescu took a data protection exam in 2020. DPA available on request.",
       "provider": {
         "@type": "Organization",
         "name": "Laravel Company",
-        "url": "https://laravelcompany.com",
-        "certification": [
-          { "@type": "Certification", "name": "GDPR", "certifyingAuthority": "EU" },
-          { "@type": "Certification", "name": "EuroPriSe Aligned", "certifyingAuthority": "European Privacy Seal" }
-        ]
+        "url": "https://laravelcompany.com"
       }
     }
   </script>
