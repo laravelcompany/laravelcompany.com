@@ -2,7 +2,7 @@ export const seoLandingPages = {
   hireDedicatedLaravelDevelopers: {
     title: "Hire Dedicated Laravel Developers | Pre-Vetted Remote Team",
     description:
-      "Hire dedicated Laravel developers for long-term product work, rescue projects, and team augmentation. Pre-vetted experts, clear communication, and flexible engagement models.",
+      "Hire dedicated Laravel developers for long-term product work, rescue projects and team augmentation. Pre-vetted experts and flexible engagement models.",
     eyebrow: "Dedicated Talent",
     icon: "ph:user-focus-duotone",
     breadcrumbs: [
