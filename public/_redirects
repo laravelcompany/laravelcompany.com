@@ -801,3 +801,6 @@
 # F2 duplicate consolidation (approved 2026-11-28): web-development-services merged into development-services
 /laravel-web-development-services https://laravelcompany.com/laravel-development-services/ 301
 /laravel-web-development-services/ https://laravelcompany.com/laravel-development-services/ 301
+# Ahrefs re-crawl 28 Nov: /drupal-development/ was a 404, point at the Drupal specialist page the site already links from /network/
+/drupal-development https://drupalcompany.com/services/drupal-development-company/ 301
+/drupal-development/ https://drupalcompany.com/services/drupal-development-company/ 301
