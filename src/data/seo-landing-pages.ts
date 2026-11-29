@@ -219,6 +219,7 @@ export const seoLandingPages = {
       { href: "/upgrade-laravel-version/", label: "Upgrade Laravel Version", icon: "ph:arrow-circle-up-duotone" },
       { href: "/laravel-performance-optimization/", label: "Laravel Performance Optimization", icon: "ph:gauge-duotone" },
       { href: "/laravel-security-audit/", label: "Laravel Security Audit", icon: "ph:shield-check-duotone" },
+      { href: "/laravel-ai-integration/", label: "Laravel AI Integration", icon: "ph:brain-duotone" },
       { href: "/hire-laravel-developer/", label: "Hire Laravel Developer", icon: "ph:user-focus-duotone" },
     ],
     ctaTitle: "Stabilise the application before it slows the team down",
@@ -242,6 +243,130 @@ export const seoLandingPages = {
     },
   },
 
+  laravelAiIntegration: {
+    title: "Laravel AI Integration | OpenAI, RAG and Agents in Laravel Apps",
+    description:
+      "Add AI to an existing Laravel application: OpenAI and other model APIs, retrieval over your own data with pgvector, queued jobs, and MCP tooling. Built and run by the team behind Laravel GPT.",
+    eyebrow: "AI Integration",
+    icon: "ph:brain-duotone",
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: "Services", href: "/laravel-services/" },
+      { label: "Laravel AI Integration", href: "/laravel-ai-integration/" },
+    ],
+    heroPrefix: "Laravel",
+    heroAccent: "AI Integration",
+    heroSuffix: "for Real Applications",
+    heroLead:
+      "Most Laravel teams do not need a new AI platform. They need one useful feature inside the app they already run: a support assistant that reads their own docs, a draft generator, a classifier on incoming tickets. This page explains how we add those features so they are queued, logged, testable and affordable to run.",
+    stats: [
+      { value: "API", label: "OpenAI and other model providers" },
+      { value: "RAG", label: "retrieval over your data" },
+      { value: "Queues", label: "background AI jobs" },
+      { value: "MCP", label: "tool access for agents" },
+    ],
+    introTitle: "AI is a feature of your app, not a separate project",
+    introParagraphs: [
+      "A model call is just an external API call with unusual failure modes: it is slow, it costs money per request, its output varies, and the provider can change behaviour under you. Laravel already has the right tools for that kind of dependency: queues, retries, rate limiting, events, caching and tests. Good AI integration uses them instead of calling a model from a controller and leaving failures to chance.",
+      "We build and operate our own AI products, including Laravel GPT, a multi-agent platform, and the AI content tools in Laravel Social. The patterns on this page come from running that software, not from a slide deck. We do not publish client counts or accuracy figures here, because we would rather show you the approach and agree measurable goals with you for your own use case.",
+    ],
+    sections: [
+      {
+        title: "Model APIs: OpenAI and alternatives",
+        paragraphs: [
+          "The first decision is which model and which provider, and it should be reversible. We wrap provider calls behind a small service class so that switching between OpenAI, another hosted model or a self-hosted model is a configuration change and a test run, not a rewrite. Prompts live in versioned files, not scattered strings, so you can see what changed when behaviour changes.",
+          "Every call gets a timeout, a retry policy, a cost and token log, and a fallback path for when the provider is down. For user-facing features we stream responses where it helps and show a clear state when it does not.",
+        ],
+        bullets: [
+          "Provider wrapper with timeouts, retries and fallbacks.",
+          "Versioned prompts and structured (JSON) outputs with validation.",
+          "Per-request token and cost logging.",
+          "Rate limits and budgets per user or tenant.",
+        ],
+      },
+      {
+        title: "Retrieval over your own data (RAG and pgvector)",
+        paragraphs: [
+          "When an assistant must answer from your documents, tickets or product data, retrieval-augmented generation is usually the right shape. In a Laravel app on PostgreSQL we can keep embeddings next to the source rows with the pgvector extension, which avoids running a separate vector database for small and mid-sized datasets. Larger or more specialised needs can use a dedicated vector store.",
+          "The hard part is not the vector query. It is chunking sensible units, keeping the index in sync when content changes, respecting who is allowed to see what, and measuring whether answers are actually grounded. We build those pieces and give you a small evaluation set so quality changes are visible.",
+        ],
+      },
+      {
+        title: "Queues, jobs and reliability",
+        paragraphs: [
+          "AI work belongs in the background. We run it through Laravel queues with Horizon, make jobs idempotent, and store results and errors so a failed call can be retried without double charging or duplicate emails. Long-running agent tasks report progress through events so the interface stays honest about what is happening.",
+        ],
+      },
+      {
+        title: "MCP and tool access for agents",
+        paragraphs: [
+          "If you want an agent to do things as well as answer questions, it needs controlled access to your application. The Model Context Protocol (MCP) gives a standard way to expose specific, permissioned actions as tools. We scope each tool narrowly, authenticate it like any other API client, log every call, and keep destructive actions behind explicit confirmation.",
+        ],
+      },
+      {
+        title: "Privacy, cost and what we will say no to",
+        paragraphs: [
+          "We will tell you when AI is the wrong tool, for example when a rule or a database query does the job reliably. We also agree up front what data may leave your systems, which provider terms apply, and whether a self-hosted model is a better fit. For regulated data we start with a data-flow review before any build. Pricing depends on scope; we quote after a short discovery call rather than publishing a rate card.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can you add AI to a Laravel application we already run?",
+        answer:
+          "Yes. Most work is inside existing applications: a model service layer, queued jobs, and one or two focused features. We start with a short review of the codebase and the feature you want.",
+      },
+      {
+        question: "Do we need a vector database for RAG?",
+        answer:
+          "Often not. For small and mid-sized datasets on PostgreSQL, the pgvector extension keeps embeddings beside your data. We recommend a dedicated vector store only when the size or query needs justify it.",
+      },
+      {
+        question: "Which AI providers do you work with?",
+        answer:
+          "OpenAI is the most common starting point, and we design the integration so providers can be swapped, including self-hosted models where data privacy requires it.",
+      },
+      {
+        question: "Can you show examples of your AI work?",
+        answer:
+          "Yes. Laravel GPT and Laravel Social are our own products with AI features, and we can walk you through how they are built. Client work is shared under the terms of each engagement.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/software/laravel-gpt/", label: "Laravel GPT", icon: "ph:robot-duotone" },
+      { href: "/software/laravel-social/", label: "Laravel Social", icon: "ph:share-network-duotone" },
+      { href: "/ai-digital-transformation/", label: "AI Digital Transformation", icon: "ph:brain-duotone" },
+      { href: "/laravel-api-integration-services/", label: "API Integration Services", icon: "ph:plugs-connected-duotone" },
+    ],
+    ctaTitle: "Tell us the one AI feature you want in your app",
+    ctaText:
+      "Send a short description of the feature and your stack. We will reply with whether AI is the right fit, a suggested approach, and a scoped plan.",
+    ctaPrimaryLabel: "Discuss an AI Feature",
+    ctaPrimaryHref: "/contact/",
+    ctaSecondaryLabel: "See Laravel GPT",
+    ctaSecondaryHref: "/software/laravel-gpt/",
+    serviceSchema: {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      serviceType: "Laravel AI Integration",
+      provider: {
+        "@type": "Organization",
+        name: "Laravel Company",
+        url: "https://laravelcompany.com",
+      },
+      description:
+        "Adding model APIs, retrieval over private data, queued AI jobs and MCP tool access to existing Laravel applications.",
+    },
+  laravelCodeAudit: {
+    "title": "Laravel Code Audit | Architecture, Quality and Maintainability Review",
+    "description": "An independent review of your Laravel codebase: architecture, test coverage, dependencies, performance hot spots and upgrade risk, with a prioritised written report. Separate from a security audit.",
+    "eyebrow": "Code Audit",
+    "icon": "ph:magnifying-glass-duotone",
+  laravelFilamentDevelopment: {
+    "title": "Laravel Filament Development | Admin Panels, Dashboards and Internal Tools",
+    "description": "Filament admin panels for Laravel: resources, forms, tables, dashboards, roles and permissions, multi-tenancy and custom plugins. Build new or extend an existing panel.",
+    "eyebrow": "Filament Development",
+    "icon": "ph:squares-four-duotone",
   laravelDevelopmentCompanyUk: {
     "title": "Laravel Development Company UK | Laravel Developers for UK Businesses",
     "description": "Laravel development for UK businesses: custom applications, SaaS, integrations, upgrades and support, delivered by a team working in UK time.",
@@ -257,6 +382,115 @@ export const seoLandingPages = {
         "href": "/laravel-services/"
       },
       {
+        "label": "Laravel Code Audit",
+        "href": "/laravel-code-audit/"
+      }
+    ],
+    "heroPrefix": "Laravel",
+    "heroAccent": "Code Audit",
+    "heroSuffix": "Review",
+    "heroLead": "A code audit answers one question: can this application be changed safely and cheaply? We read the code, run the tests, check the dependencies and report what is slowing your team down, in an order you can act on. It is a different job from a security audit, which looks for ways in for an attacker.",
+    "stats": [
+      {
+        "value": "Report",
+        "label": "prioritised findings"
+      },
+      {
+        "value": "Tests",
+        "label": "coverage and quality"
+      },
+      {
+        "value": "Deps",
+        "label": "packages and PHP version"
+      },
+      {
+        "value": "Plan",
+        "label": "fixes ordered by value"
+      }
+    ],
+    "introTitle": "What a code audit is for",
+    "introParagraphs": [
+      "Teams ask for an audit when features take longer than they should, when nobody wants to touch a certain module, or before buying, inheriting or upgrading an application. The output is a written assessment of the codebase as it is today, not a rewrite proposal.",
+      "We keep the scope narrow and explicit. We do not claim certification or compliance outcomes. Findings are evidence from your repository: file names, examples and what each costs you."
+    ],
+    "sections": [
+      {
+        "title": "What we look at",
+        "paragraphs": [
+          "Architecture and structure: how controllers, models, services and jobs are organised, where business logic lives, and where it leaks. Data layer: migrations, indexes, N+1 queries and fat models. Tests: what is covered, how long the suite takes and whether it can be trusted. Dependencies: outdated or abandoned packages and the PHP and Laravel versions in use."
+        ],
+        "bullets": [
+          "Architecture and coupling.",
+          "Database and query patterns.",
+          "Test coverage and reliability.",
+          "Dependency and version health.",
+          "Deployment, queues and configuration."
+        ]
+      },
+      {
+        "title": "How it differs from a security audit",
+        "paragraphs": [
+          "A code audit measures maintainability, structure and delivery risk. A security audit tests for vulnerabilities such as injection, broken access control and exposed secrets. They overlap at the edges, and we flag anything security-relevant we see, but if you need vulnerability testing see our Laravel security audit. Many teams do the code audit first because clean structure makes security work cheaper."
+        ]
+      },
+      {
+        "title": "What you receive",
+        "paragraphs": [
+          "A written report with findings grouped by severity and effort, concrete examples from the code, and a short list of the first fixes worth doing. We walk your team through it on a call. Delivery time and price depend on codebase size, so we scope it after a short discovery conversation."
+        "label": "Laravel Filament Development",
+        "href": "/laravel-filament-development/"
+      }
+    ],
+    "heroPrefix": "Laravel",
+    "heroAccent": "Filament",
+    "heroSuffix": "Development",
+    "heroLead": "Filament is a fast way to build admin panels, dashboards and internal tools on Laravel. We build new panels, extend existing ones and write custom components when the defaults are not enough. This page covers what that work involves and where Filament is not the right choice.",
+    "stats": [
+      {
+        "value": "Panels",
+        "label": "admin and back office"
+      },
+      {
+        "value": "Forms",
+        "label": "tables and actions"
+      },
+      {
+        "value": "Roles",
+        "label": "permissions and policies"
+      },
+      {
+        "value": "Tenants",
+        "label": "multi-tenant panels"
+      }
+    ],
+    "introTitle": "Where Filament fits",
+    "introParagraphs": [
+      "Filament builds on Livewire and Laravel conventions, so a panel is mostly resources, forms and tables that map to your Eloquent models. That makes it quick for internal tools, back offices and customer portals where the interface is data entry, review and reporting.",
+      "We describe capabilities, not past client outcomes. If you want references or examples we will discuss what we can share under each engagement."
+    ],
+    "sections": [
+      {
+        "title": "What we build",
+        "paragraphs": [
+          "New admin panels from your existing models, custom resources and relation managers, dashboards with widgets, import and export, bulk actions, and notifications. We also build custom form fields, pages and plugins when a standard component does not fit your workflow."
+        ],
+        "bullets": [
+          "Resources, forms and tables.",
+          "Dashboards and widgets.",
+          "Custom pages, actions and plugins.",
+          "Import, export and bulk operations."
+        ]
+      },
+      {
+        "title": "Roles, permissions and multi-tenancy",
+        "paragraphs": [
+          "Panels often hold the most sensitive actions in an application, so authorisation matters. We use Laravel policies and a permissions package where appropriate, and scope data per user. For SaaS products we set up tenancy so each customer only sees their own records, and test that boundary explicitly."
+        ]
+      },
+      {
+        "title": "Filament or Nova, and when to choose neither",
+        "paragraphs": [
+          "Filament is open source and extensible. Laravel Nova is a paid first-party alternative. Both are good for internal tools; the right pick depends on licensing, team familiarity and the plugins you need. For a public, heavily designed customer interface, a custom front end is usually a better fit than an admin panel framework. We will say so if that is the case."
         "label": "Laravel Development Company UK",
         "href": "/laravel-development-company-uk/"
       }
@@ -316,6 +550,34 @@ export const seoLandingPages = {
     ],
     "faqs": [
       {
+        "question": "How is a code audit different from a security audit?",
+        "answer": "A code audit reviews structure, quality, tests and dependencies. A security audit tests for vulnerabilities. We cross-link the two and can do either or both."
+      },
+      {
+        "question": "Do you need access to production?",
+        "answer": "No. A repository and a staging or local setup are enough. We do not need production data."
+      },
+      {
+        "question": "Will you rewrite our code?",
+        "answer": "Not as part of the audit. The report lists what to change and in what order. Fixes can be quoted separately."
+      },
+      {
+        "question": "How long does it take?",
+        "answer": "It depends on codebase size and how much of it is in scope. We give an estimate after a short call."
+        "question": "Can you add Filament to an existing Laravel app?",
+        "answer": "Yes. Filament reads your existing Eloquent models, so a first working panel is usually a small step. We then add the workflows you need."
+      },
+      {
+        "question": "Do you build custom Filament plugins?",
+        "answer": "Yes, when a standard field, widget or page does not fit the job."
+      },
+      {
+        "question": "Can Filament handle multi-tenancy?",
+        "answer": "Yes. We set up tenant scoping and test that users cannot see another tenant's data."
+      },
+      {
+        "question": "Filament or Laravel Nova?",
+        "answer": "Both work for internal tools. We help you choose on licensing, plugins and team skills."
         "question": "Do you work in UK time?",
         "answer": "Yes. We schedule calls and reviews in UK hours."
       },
@@ -334,6 +596,66 @@ export const seoLandingPages = {
     ],
     "relatedLinks": [
       {
+        "href": "/laravel-security-audit/",
+        "label": "Laravel Security Audit",
+        "icon": "ph:shield-check-duotone"
+      },
+      {
+        "href": "/upgrade-laravel-version/",
+        "label": "Upgrade Laravel Version",
+        "icon": "ph:arrow-circle-up-duotone"
+      },
+      {
+        "href": "/laravel-performance-optimization/",
+        "label": "Performance Optimization",
+        "icon": "ph:gauge-duotone"
+      },
+      {
+        "href": "/laravel-maintenance-support/",
+        "label": "Maintenance Support",
+        "icon": "ph:wrench-duotone"
+      }
+    ],
+    "ctaTitle": "Find out what is slowing your codebase down",
+    "ctaText": "Send us the repository details and the problem you feel most. We reply with how we would scope an audit.",
+    "ctaPrimaryLabel": "Request a Code Audit",
+    "ctaPrimaryHref": "/contact/",
+    "ctaSecondaryLabel": "See Security Audit",
+    "ctaSecondaryHref": "/laravel-security-audit/",
+    "serviceSchema": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Laravel Code Audit",
+        "href": "/laravel-saas-development/",
+        "label": "Laravel SaaS Development",
+        "icon": "ph:cloud-duotone"
+      },
+      {
+        "href": "/laravel-custom-module-development/",
+        "label": "Custom Module Development",
+        "icon": "ph:puzzle-piece-duotone"
+      },
+      {
+        "href": "/laravel-livewire-development/",
+        "label": "Livewire Development",
+        "icon": "ph:lightning-duotone"
+      },
+      {
+        "href": "/laravel-crm-development/",
+        "label": "Laravel CRM Development",
+        "icon": "ph:users-three-duotone"
+      }
+    ],
+    "ctaTitle": "Need an admin panel for your Laravel app?",
+    "ctaText": "Tell us the models and the workflow your team follows. We reply with whether Filament fits and a scoped plan.",
+    "ctaPrimaryLabel": "Discuss a Filament Panel",
+    "ctaPrimaryHref": "/contact/",
+    "ctaSecondaryLabel": "See SaaS Development",
+    "ctaSecondaryHref": "/laravel-saas-development/",
+    "serviceSchema": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Laravel Filament Development",
         "href": "/laravel-development-company-europe/",
         "label": "Laravel Development Company Europe",
         "icon": "ph:globe-duotone"
@@ -369,6 +691,8 @@ export const seoLandingPages = {
         "name": "Laravel Company",
         "url": "https://laravelcompany.com"
       },
+      "description": "Independent review of a Laravel codebase covering architecture, tests, dependencies and maintainability, delivered as a prioritised written report."
+      "description": "Design and development of Filament admin panels, dashboards and internal tools for Laravel applications."
       "description": "Laravel application development, integration, upgrade and support services for UK businesses."
     }
   },
@@ -824,6 +1148,7 @@ export const seoLandingPages = {
       },
     ],
     relatedLinks: [
+      { href: "/laravel-filament-development/", label: "Laravel Filament Development", icon: "ph:squares-four-duotone" },
       { href: "/laravel-saas-development/", label: "Laravel SaaS Development", icon: "ph:cloud-duotone" },
       { href: "/laravel-development-services/", label: "Laravel Development Services", icon: "ph:code-duotone" },
       { href: "/laravel-development-cost/", label: "Laravel Development Cost", icon: "ph:currency-circle-dollar-duotone" },

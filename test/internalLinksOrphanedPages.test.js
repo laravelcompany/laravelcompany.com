@@ -28,6 +28,7 @@ function inboundCount(url) {
 
 const MIN_INBOUND = {
   "laravel-maintenance-support": 4,
+  "laravel-ai-integration": 4,
   "laravel-migration-services": 4,
   "laravel-healthcare-software": 4,
 };
