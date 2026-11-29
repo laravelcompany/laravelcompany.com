@@ -242,6 +242,137 @@ export const seoLandingPages = {
     },
   },
 
+  laravelFilamentDevelopment: {
+    "title": "Laravel Filament Development | Admin Panels, Dashboards and Internal Tools",
+    "description": "Filament admin panels for Laravel: resources, forms, tables, dashboards, roles and permissions, multi-tenancy and custom plugins. Build new or extend an existing panel.",
+    "eyebrow": "Filament Development",
+    "icon": "ph:squares-four-duotone",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Services",
+        "href": "/laravel-services/"
+      },
+      {
+        "label": "Laravel Filament Development",
+        "href": "/laravel-filament-development/"
+      }
+    ],
+    "heroPrefix": "Laravel",
+    "heroAccent": "Filament",
+    "heroSuffix": "Development",
+    "heroLead": "Filament is a fast way to build admin panels, dashboards and internal tools on Laravel. We build new panels, extend existing ones and write custom components when the defaults are not enough. This page covers what that work involves and where Filament is not the right choice.",
+    "stats": [
+      {
+        "value": "Panels",
+        "label": "admin and back office"
+      },
+      {
+        "value": "Forms",
+        "label": "tables and actions"
+      },
+      {
+        "value": "Roles",
+        "label": "permissions and policies"
+      },
+      {
+        "value": "Tenants",
+        "label": "multi-tenant panels"
+      }
+    ],
+    "introTitle": "Where Filament fits",
+    "introParagraphs": [
+      "Filament builds on Livewire and Laravel conventions, so a panel is mostly resources, forms and tables that map to your Eloquent models. That makes it quick for internal tools, back offices and customer portals where the interface is data entry, review and reporting.",
+      "We describe capabilities, not past client outcomes. If you want references or examples we will discuss what we can share under each engagement."
+    ],
+    "sections": [
+      {
+        "title": "What we build",
+        "paragraphs": [
+          "New admin panels from your existing models, custom resources and relation managers, dashboards with widgets, import and export, bulk actions, and notifications. We also build custom form fields, pages and plugins when a standard component does not fit your workflow."
+        ],
+        "bullets": [
+          "Resources, forms and tables.",
+          "Dashboards and widgets.",
+          "Custom pages, actions and plugins.",
+          "Import, export and bulk operations."
+        ]
+      },
+      {
+        "title": "Roles, permissions and multi-tenancy",
+        "paragraphs": [
+          "Panels often hold the most sensitive actions in an application, so authorisation matters. We use Laravel policies and a permissions package where appropriate, and scope data per user. For SaaS products we set up tenancy so each customer only sees their own records, and test that boundary explicitly."
+        ]
+      },
+      {
+        "title": "Filament or Nova, and when to choose neither",
+        "paragraphs": [
+          "Filament is open source and extensible. Laravel Nova is a paid first-party alternative. Both are good for internal tools; the right pick depends on licensing, team familiarity and the plugins you need. For a public, heavily designed customer interface, a custom front end is usually a better fit than an admin panel framework. We will say so if that is the case."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can you add Filament to an existing Laravel app?",
+        "answer": "Yes. Filament reads your existing Eloquent models, so a first working panel is usually a small step. We then add the workflows you need."
+      },
+      {
+        "question": "Do you build custom Filament plugins?",
+        "answer": "Yes, when a standard field, widget or page does not fit the job."
+      },
+      {
+        "question": "Can Filament handle multi-tenancy?",
+        "answer": "Yes. We set up tenant scoping and test that users cannot see another tenant's data."
+      },
+      {
+        "question": "Filament or Laravel Nova?",
+        "answer": "Both work for internal tools. We help you choose on licensing, plugins and team skills."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "href": "/laravel-saas-development/",
+        "label": "Laravel SaaS Development",
+        "icon": "ph:cloud-duotone"
+      },
+      {
+        "href": "/laravel-custom-module-development/",
+        "label": "Custom Module Development",
+        "icon": "ph:puzzle-piece-duotone"
+      },
+      {
+        "href": "/laravel-livewire-development/",
+        "label": "Livewire Development",
+        "icon": "ph:lightning-duotone"
+      },
+      {
+        "href": "/laravel-crm-development/",
+        "label": "Laravel CRM Development",
+        "icon": "ph:users-three-duotone"
+      }
+    ],
+    "ctaTitle": "Need an admin panel for your Laravel app?",
+    "ctaText": "Tell us the models and the workflow your team follows. We reply with whether Filament fits and a scoped plan.",
+    "ctaPrimaryLabel": "Discuss a Filament Panel",
+    "ctaPrimaryHref": "/contact/",
+    "ctaSecondaryLabel": "See SaaS Development",
+    "ctaSecondaryHref": "/laravel-saas-development/",
+    "serviceSchema": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Laravel Filament Development",
+      "provider": {
+        "@type": "Organization",
+        "name": "Laravel Company",
+        "url": "https://laravelcompany.com"
+      },
+      "description": "Design and development of Filament admin panels, dashboards and internal tools for Laravel applications."
+    }
+  },
+
   laravelMigrationServices: {
     title: "Laravel Migration Services | Migrate from CodeIgniter, WordPress, and Legacy PHP",
     description:
@@ -693,6 +824,7 @@ export const seoLandingPages = {
       },
     ],
     relatedLinks: [
+      { href: "/laravel-filament-development/", label: "Laravel Filament Development", icon: "ph:squares-four-duotone" },
       { href: "/laravel-saas-development/", label: "Laravel SaaS Development", icon: "ph:cloud-duotone" },
       { href: "/laravel-development-services/", label: "Laravel Development Services", icon: "ph:code-duotone" },
       { href: "/laravel-development-cost/", label: "Laravel Development Cost", icon: "ph:currency-circle-dollar-duotone" },
