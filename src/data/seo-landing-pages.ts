@@ -242,6 +242,137 @@ export const seoLandingPages = {
     },
   },
 
+  laravelDevelopmentCompanyUk: {
+    "title": "Laravel Development Company UK | Laravel Developers for UK Businesses",
+    "description": "Laravel development for UK businesses: custom applications, SaaS, integrations, upgrades and support, delivered by a team working in UK time.",
+    "eyebrow": "UK Laravel Development",
+    "icon": "ph:flag-banner-duotone",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Services",
+        "href": "/laravel-services/"
+      },
+      {
+        "label": "Laravel Development Company UK",
+        "href": "/laravel-development-company-uk/"
+      }
+    ],
+    "heroPrefix": "Laravel Development",
+    "heroAccent": "Company",
+    "heroSuffix": "UK",
+    "heroLead": "If you run a UK business and need a Laravel team, the practical questions are time zone, contracts, invoicing and who you will actually talk to. This page answers those, and links to the services we offer.",
+    "stats": [
+      {
+        "value": "UK",
+        "label": "time-zone friendly"
+      },
+      {
+        "value": "GBP",
+        "label": "quotes in pounds"
+      },
+      {
+        "value": "Calls",
+        "label": "direct with developers"
+      },
+      {
+        "value": "Scope",
+        "label": "fixed or retainer"
+      }
+    ],
+    "introTitle": "A Laravel team that works your hours",
+    "introParagraphs": [
+      "We build and maintain Laravel applications for businesses in the UK and elsewhere. Working in UK hours means you can reach the people doing the work during your day, review progress in a regular call and agree changes quickly.",
+      "We keep commercial terms simple: a short discovery call, a written scope, then a fixed-scope project or a monthly retainer, depending on the work. We do not publish a rate card or client counts here. We will give you a quote for your own scope."
+    ],
+    "sections": [
+      {
+        "title": "What we do for UK teams",
+        "paragraphs": [
+          "Custom web applications and SaaS products, APIs and integrations with the systems you already use, performance and security reviews, upgrades from older Laravel versions, and ongoing support. Each links to a service page with detail."
+        ],
+        "bullets": [
+          "Custom Laravel applications and MVPs.",
+          "SaaS and subscription products.",
+          "API and payment integrations.",
+          "Upgrades, maintenance and support."
+        ]
+      },
+      {
+        "title": "UK-specific points we handle",
+        "paragraphs": [
+          "For UK projects we plan for UK GDPR and data protection from the start, and agree where data is hosted. VAT and invoicing are handled in GBP. If your project touches regulated data, we agree a data-flow review before building. We do not claim certifications we do not hold."
+        ]
+      },
+      {
+        "title": "How an engagement starts",
+        "paragraphs": [
+          "Send a short description of the project. We reply with questions, then a call, then a written scope and quote. You can also start with a smaller paid piece, such as a code audit or an upgrade assessment, before committing to a larger build."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Do you work in UK time?",
+        "answer": "Yes. We schedule calls and reviews in UK hours."
+      },
+      {
+        "question": "Can you quote in pounds?",
+        "answer": "Yes. Quotes and invoices can be in GBP."
+      },
+      {
+        "question": "Do you handle UK GDPR?",
+        "answer": "We design for it and agree data hosting and processing terms with you. For regulated data we start with a data-flow review."
+      },
+      {
+        "question": "Fixed price or retainer?",
+        "answer": "Either. Defined projects suit fixed scope. Ongoing work suits a monthly retainer."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "href": "/laravel-development-company-europe/",
+        "label": "Laravel Development Company Europe",
+        "icon": "ph:globe-duotone"
+      },
+      {
+        "href": "/laravel-development-company-usa/",
+        "label": "Laravel Development Company USA",
+        "icon": "ph:flag-banner-duotone"
+      },
+      {
+        "href": "/hire-laravel-developer/",
+        "label": "Hire Laravel Developer",
+        "icon": "ph:user-focus-duotone"
+      },
+      {
+        "href": "/laravel-development-services/",
+        "label": "Laravel Development Services",
+        "icon": "ph:code-duotone"
+      }
+    ],
+    "ctaTitle": "Tell us about your UK project",
+    "ctaText": "Send a short description and we will reply with questions and a path to a written scope.",
+    "ctaPrimaryLabel": "Start a Conversation",
+    "ctaPrimaryHref": "/contact/",
+    "ctaSecondaryLabel": "See Services",
+    "ctaSecondaryHref": "/laravel-services/",
+    "serviceSchema": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Laravel Development Company UK",
+      "provider": {
+        "@type": "Organization",
+        "name": "Laravel Company",
+        "url": "https://laravelcompany.com"
+      },
+      "description": "Laravel application development, integration, upgrade and support services for UK businesses."
+    }
+  },
+
   laravelMigrationServices: {
     title: "Laravel Migration Services | Migrate from CodeIgniter, WordPress, and Legacy PHP",
     description:
