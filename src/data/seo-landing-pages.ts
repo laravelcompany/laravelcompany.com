@@ -242,6 +242,138 @@ export const seoLandingPages = {
     },
   },
 
+  laravelCodeAudit: {
+    "title": "Laravel Code Audit | Architecture, Quality and Maintainability Review",
+    "description": "An independent review of your Laravel codebase: architecture, test coverage, dependencies, performance hot spots and upgrade risk, with a prioritised written report. Separate from a security audit.",
+    "eyebrow": "Code Audit",
+    "icon": "ph:magnifying-glass-duotone",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Services",
+        "href": "/laravel-services/"
+      },
+      {
+        "label": "Laravel Code Audit",
+        "href": "/laravel-code-audit/"
+      }
+    ],
+    "heroPrefix": "Laravel",
+    "heroAccent": "Code Audit",
+    "heroSuffix": "Review",
+    "heroLead": "A code audit answers one question: can this application be changed safely and cheaply? We read the code, run the tests, check the dependencies and report what is slowing your team down, in an order you can act on. It is a different job from a security audit, which looks for ways in for an attacker.",
+    "stats": [
+      {
+        "value": "Report",
+        "label": "prioritised findings"
+      },
+      {
+        "value": "Tests",
+        "label": "coverage and quality"
+      },
+      {
+        "value": "Deps",
+        "label": "packages and PHP version"
+      },
+      {
+        "value": "Plan",
+        "label": "fixes ordered by value"
+      }
+    ],
+    "introTitle": "What a code audit is for",
+    "introParagraphs": [
+      "Teams ask for an audit when features take longer than they should, when nobody wants to touch a certain module, or before buying, inheriting or upgrading an application. The output is a written assessment of the codebase as it is today, not a rewrite proposal.",
+      "We keep the scope narrow and explicit. We do not claim certification or compliance outcomes. Findings are evidence from your repository: file names, examples and what each costs you."
+    ],
+    "sections": [
+      {
+        "title": "What we look at",
+        "paragraphs": [
+          "Architecture and structure: how controllers, models, services and jobs are organised, where business logic lives, and where it leaks. Data layer: migrations, indexes, N+1 queries and fat models. Tests: what is covered, how long the suite takes and whether it can be trusted. Dependencies: outdated or abandoned packages and the PHP and Laravel versions in use."
+        ],
+        "bullets": [
+          "Architecture and coupling.",
+          "Database and query patterns.",
+          "Test coverage and reliability.",
+          "Dependency and version health.",
+          "Deployment, queues and configuration."
+        ]
+      },
+      {
+        "title": "How it differs from a security audit",
+        "paragraphs": [
+          "A code audit measures maintainability, structure and delivery risk. A security audit tests for vulnerabilities such as injection, broken access control and exposed secrets. They overlap at the edges, and we flag anything security-relevant we see, but if you need vulnerability testing see our Laravel security audit. Many teams do the code audit first because clean structure makes security work cheaper."
+        ]
+      },
+      {
+        "title": "What you receive",
+        "paragraphs": [
+          "A written report with findings grouped by severity and effort, concrete examples from the code, and a short list of the first fixes worth doing. We walk your team through it on a call. Delivery time and price depend on codebase size, so we scope it after a short discovery conversation."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How is a code audit different from a security audit?",
+        "answer": "A code audit reviews structure, quality, tests and dependencies. A security audit tests for vulnerabilities. We cross-link the two and can do either or both."
+      },
+      {
+        "question": "Do you need access to production?",
+        "answer": "No. A repository and a staging or local setup are enough. We do not need production data."
+      },
+      {
+        "question": "Will you rewrite our code?",
+        "answer": "Not as part of the audit. The report lists what to change and in what order. Fixes can be quoted separately."
+      },
+      {
+        "question": "How long does it take?",
+        "answer": "It depends on codebase size and how much of it is in scope. We give an estimate after a short call."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "href": "/laravel-security-audit/",
+        "label": "Laravel Security Audit",
+        "icon": "ph:shield-check-duotone"
+      },
+      {
+        "href": "/upgrade-laravel-version/",
+        "label": "Upgrade Laravel Version",
+        "icon": "ph:arrow-circle-up-duotone"
+      },
+      {
+        "href": "/laravel-performance-optimization/",
+        "label": "Performance Optimization",
+        "icon": "ph:gauge-duotone"
+      },
+      {
+        "href": "/laravel-maintenance-support/",
+        "label": "Maintenance Support",
+        "icon": "ph:wrench-duotone"
+      }
+    ],
+    "ctaTitle": "Find out what is slowing your codebase down",
+    "ctaText": "Send us the repository details and the problem you feel most. We reply with how we would scope an audit.",
+    "ctaPrimaryLabel": "Request a Code Audit",
+    "ctaPrimaryHref": "/contact/",
+    "ctaSecondaryLabel": "See Security Audit",
+    "ctaSecondaryHref": "/laravel-security-audit/",
+    "serviceSchema": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Laravel Code Audit",
+      "provider": {
+        "@type": "Organization",
+        "name": "Laravel Company",
+        "url": "https://laravelcompany.com"
+      },
+      "description": "Independent review of a Laravel codebase covering architecture, tests, dependencies and maintainability, delivered as a prioritised written report."
+    }
+  },
+
   laravelMigrationServices: {
     title: "Laravel Migration Services | Migrate from CodeIgniter, WordPress, and Legacy PHP",
     description:
