@@ -357,21 +357,13 @@ export const seoLandingPages = {
       description:
         "Adding model APIs, retrieval over private data, queued AI jobs and MCP tool access to existing Laravel applications.",
     },
+  },
+
   laravelCodeAudit: {
     "title": "Laravel Code Audit | Architecture, Quality and Maintainability Review",
     "description": "An independent review of your Laravel codebase: architecture, test coverage, dependencies, performance hot spots and upgrade risk, with a prioritised written report. Separate from a security audit.",
     "eyebrow": "Code Audit",
     "icon": "ph:magnifying-glass-duotone",
-  laravelFilamentDevelopment: {
-    "title": "Laravel Filament Development | Admin Panels, Dashboards and Internal Tools",
-    "description": "Filament admin panels for Laravel: resources, forms, tables, dashboards, roles and permissions, multi-tenancy and custom plugins. Build new or extend an existing panel.",
-    "eyebrow": "Filament Development",
-    "icon": "ph:squares-four-duotone",
-  laravelDevelopmentCompanyUk: {
-    "title": "Laravel Development Company UK | Laravel Developers for UK Businesses",
-    "description": "Laravel development for UK businesses: custom applications, SaaS, integrations, upgrades and support, delivered by a team working in UK time.",
-    "eyebrow": "UK Laravel Development",
-    "icon": "ph:flag-banner-duotone",
     "breadcrumbs": [
       {
         "label": "Home",
@@ -437,6 +429,83 @@ export const seoLandingPages = {
         "title": "What you receive",
         "paragraphs": [
           "A written report with findings grouped by severity and effort, concrete examples from the code, and a short list of the first fixes worth doing. We walk your team through it on a call. Delivery time and price depend on codebase size, so we scope it after a short discovery conversation."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How is a code audit different from a security audit?",
+        "answer": "A code audit reviews structure, quality, tests and dependencies. A security audit tests for vulnerabilities. We cross-link the two and can do either or both."
+      },
+      {
+        "question": "Do you need access to production?",
+        "answer": "No. A repository and a staging or local setup are enough. We do not need production data."
+      },
+      {
+        "question": "Will you rewrite our code?",
+        "answer": "Not as part of the audit. The report lists what to change and in what order. Fixes can be quoted separately."
+      },
+      {
+        "question": "How long does it take?",
+        "answer": "It depends on codebase size and how much of it is in scope. We give an estimate after a short call."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "href": "/laravel-security-audit/",
+        "label": "Laravel Security Audit",
+        "icon": "ph:shield-check-duotone"
+      },
+      {
+        "href": "/upgrade-laravel-version/",
+        "label": "Upgrade Laravel Version",
+        "icon": "ph:arrow-circle-up-duotone"
+      },
+      {
+        "href": "/laravel-performance-optimization/",
+        "label": "Performance Optimization",
+        "icon": "ph:gauge-duotone"
+      },
+      {
+        "href": "/laravel-maintenance-support/",
+        "label": "Maintenance Support",
+        "icon": "ph:wrench-duotone"
+      }
+    ],
+    "ctaTitle": "Find out what is slowing your codebase down",
+    "ctaText": "Send us the repository details and the problem you feel most. We reply with how we would scope an audit.",
+    "ctaPrimaryLabel": "Request a Code Audit",
+    "ctaPrimaryHref": "/contact/",
+    "ctaSecondaryLabel": "See Security Audit",
+    "ctaSecondaryHref": "/laravel-security-audit/",
+    "serviceSchema": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Laravel Code Audit",
+      "provider": {
+        "@type": "Organization",
+        "name": "Laravel Company",
+        "url": "https://laravelcompany.com"
+      },
+      "description": "Independent review of a Laravel codebase covering architecture, tests, dependencies and maintainability, delivered as a prioritised written report."
+    }
+  },
+
+  laravelFilamentDevelopment: {
+    "title": "Laravel Filament Development | Admin Panels, Dashboards and Internal Tools",
+    "description": "Filament admin panels for Laravel: resources, forms, tables, dashboards, roles and permissions, multi-tenancy and custom plugins. Build new or extend an existing panel.",
+    "eyebrow": "Filament Development",
+    "icon": "ph:squares-four-duotone",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Services",
+        "href": "/laravel-services/"
+      },
+      {
         "label": "Laravel Filament Development",
         "href": "/laravel-filament-development/"
       }
@@ -491,6 +560,83 @@ export const seoLandingPages = {
         "title": "Filament or Nova, and when to choose neither",
         "paragraphs": [
           "Filament is open source and extensible. Laravel Nova is a paid first-party alternative. Both are good for internal tools; the right pick depends on licensing, team familiarity and the plugins you need. For a public, heavily designed customer interface, a custom front end is usually a better fit than an admin panel framework. We will say so if that is the case."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can you add Filament to an existing Laravel app?",
+        "answer": "Yes. Filament reads your existing Eloquent models, so a first working panel is usually a small step. We then add the workflows you need."
+      },
+      {
+        "question": "Do you build custom Filament plugins?",
+        "answer": "Yes, when a standard field, widget or page does not fit the job."
+      },
+      {
+        "question": "Can Filament handle multi-tenancy?",
+        "answer": "Yes. We set up tenant scoping and test that users cannot see another tenant's data."
+      },
+      {
+        "question": "Filament or Laravel Nova?",
+        "answer": "Both work for internal tools. We help you choose on licensing, plugins and team skills."
+      }
+    ],
+    "relatedLinks": [
+      {
+        "href": "/laravel-saas-development/",
+        "label": "Laravel SaaS Development",
+        "icon": "ph:cloud-duotone"
+      },
+      {
+        "href": "/laravel-custom-module-development/",
+        "label": "Custom Module Development",
+        "icon": "ph:puzzle-piece-duotone"
+      },
+      {
+        "href": "/laravel-livewire-development/",
+        "label": "Livewire Development",
+        "icon": "ph:lightning-duotone"
+      },
+      {
+        "href": "/laravel-crm-development/",
+        "label": "Laravel CRM Development",
+        "icon": "ph:users-three-duotone"
+      }
+    ],
+    "ctaTitle": "Need an admin panel for your Laravel app?",
+    "ctaText": "Tell us the models and the workflow your team follows. We reply with whether Filament fits and a scoped plan.",
+    "ctaPrimaryLabel": "Discuss a Filament Panel",
+    "ctaPrimaryHref": "/contact/",
+    "ctaSecondaryLabel": "See SaaS Development",
+    "ctaSecondaryHref": "/laravel-saas-development/",
+    "serviceSchema": {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Laravel Filament Development",
+      "provider": {
+        "@type": "Organization",
+        "name": "Laravel Company",
+        "url": "https://laravelcompany.com"
+      },
+      "description": "Design and development of Filament admin panels, dashboards and internal tools for Laravel applications."
+    }
+  },
+
+  laravelDevelopmentCompanyUk: {
+    "title": "Laravel Development Company UK | Laravel Developers for UK Businesses",
+    "description": "Laravel development for UK businesses: custom applications, SaaS, integrations, upgrades and support, delivered by a team working in UK time.",
+    "eyebrow": "UK Laravel Development",
+    "icon": "ph:flag-banner-duotone",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Services",
+        "href": "/laravel-services/"
+      },
+      {
         "label": "Laravel Development Company UK",
         "href": "/laravel-development-company-uk/"
       }
@@ -550,34 +696,6 @@ export const seoLandingPages = {
     ],
     "faqs": [
       {
-        "question": "How is a code audit different from a security audit?",
-        "answer": "A code audit reviews structure, quality, tests and dependencies. A security audit tests for vulnerabilities. We cross-link the two and can do either or both."
-      },
-      {
-        "question": "Do you need access to production?",
-        "answer": "No. A repository and a staging or local setup are enough. We do not need production data."
-      },
-      {
-        "question": "Will you rewrite our code?",
-        "answer": "Not as part of the audit. The report lists what to change and in what order. Fixes can be quoted separately."
-      },
-      {
-        "question": "How long does it take?",
-        "answer": "It depends on codebase size and how much of it is in scope. We give an estimate after a short call."
-        "question": "Can you add Filament to an existing Laravel app?",
-        "answer": "Yes. Filament reads your existing Eloquent models, so a first working panel is usually a small step. We then add the workflows you need."
-      },
-      {
-        "question": "Do you build custom Filament plugins?",
-        "answer": "Yes, when a standard field, widget or page does not fit the job."
-      },
-      {
-        "question": "Can Filament handle multi-tenancy?",
-        "answer": "Yes. We set up tenant scoping and test that users cannot see another tenant's data."
-      },
-      {
-        "question": "Filament or Laravel Nova?",
-        "answer": "Both work for internal tools. We help you choose on licensing, plugins and team skills."
         "question": "Do you work in UK time?",
         "answer": "Yes. We schedule calls and reviews in UK hours."
       },
@@ -596,66 +714,6 @@ export const seoLandingPages = {
     ],
     "relatedLinks": [
       {
-        "href": "/laravel-security-audit/",
-        "label": "Laravel Security Audit",
-        "icon": "ph:shield-check-duotone"
-      },
-      {
-        "href": "/upgrade-laravel-version/",
-        "label": "Upgrade Laravel Version",
-        "icon": "ph:arrow-circle-up-duotone"
-      },
-      {
-        "href": "/laravel-performance-optimization/",
-        "label": "Performance Optimization",
-        "icon": "ph:gauge-duotone"
-      },
-      {
-        "href": "/laravel-maintenance-support/",
-        "label": "Maintenance Support",
-        "icon": "ph:wrench-duotone"
-      }
-    ],
-    "ctaTitle": "Find out what is slowing your codebase down",
-    "ctaText": "Send us the repository details and the problem you feel most. We reply with how we would scope an audit.",
-    "ctaPrimaryLabel": "Request a Code Audit",
-    "ctaPrimaryHref": "/contact/",
-    "ctaSecondaryLabel": "See Security Audit",
-    "ctaSecondaryHref": "/laravel-security-audit/",
-    "serviceSchema": {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "serviceType": "Laravel Code Audit",
-        "href": "/laravel-saas-development/",
-        "label": "Laravel SaaS Development",
-        "icon": "ph:cloud-duotone"
-      },
-      {
-        "href": "/laravel-custom-module-development/",
-        "label": "Custom Module Development",
-        "icon": "ph:puzzle-piece-duotone"
-      },
-      {
-        "href": "/laravel-livewire-development/",
-        "label": "Livewire Development",
-        "icon": "ph:lightning-duotone"
-      },
-      {
-        "href": "/laravel-crm-development/",
-        "label": "Laravel CRM Development",
-        "icon": "ph:users-three-duotone"
-      }
-    ],
-    "ctaTitle": "Need an admin panel for your Laravel app?",
-    "ctaText": "Tell us the models and the workflow your team follows. We reply with whether Filament fits and a scoped plan.",
-    "ctaPrimaryLabel": "Discuss a Filament Panel",
-    "ctaPrimaryHref": "/contact/",
-    "ctaSecondaryLabel": "See SaaS Development",
-    "ctaSecondaryHref": "/laravel-saas-development/",
-    "serviceSchema": {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "serviceType": "Laravel Filament Development",
         "href": "/laravel-development-company-europe/",
         "label": "Laravel Development Company Europe",
         "icon": "ph:globe-duotone"
@@ -691,8 +749,6 @@ export const seoLandingPages = {
         "name": "Laravel Company",
         "url": "https://laravelcompany.com"
       },
-      "description": "Independent review of a Laravel codebase covering architecture, tests, dependencies and maintainability, delivered as a prioritised written report."
-      "description": "Design and development of Filament admin panels, dashboards and internal tools for Laravel applications."
       "description": "Laravel application development, integration, upgrade and support services for UK businesses."
     }
   },
