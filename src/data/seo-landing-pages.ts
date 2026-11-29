@@ -219,6 +219,7 @@ export const seoLandingPages = {
       { href: "/upgrade-laravel-version/", label: "Upgrade Laravel Version", icon: "ph:arrow-circle-up-duotone" },
       { href: "/laravel-performance-optimization/", label: "Laravel Performance Optimization", icon: "ph:gauge-duotone" },
       { href: "/laravel-security-audit/", label: "Laravel Security Audit", icon: "ph:shield-check-duotone" },
+      { href: "/laravel-ai-integration/", label: "Laravel AI Integration", icon: "ph:brain-duotone" },
       { href: "/hire-laravel-developer/", label: "Hire Laravel Developer", icon: "ph:user-focus-duotone" },
     ],
     ctaTitle: "Stabilise the application before it slows the team down",
@@ -239,6 +240,122 @@ export const seoLandingPages = {
       },
       description:
         "Laravel maintenance, support, security patching, and upgrade services for live production applications.",
+    },
+  },
+
+  laravelAiIntegration: {
+    title: "Laravel AI Integration | OpenAI, RAG and Agents in Laravel Apps",
+    description:
+      "Add AI to an existing Laravel application: OpenAI and other model APIs, retrieval over your own data with pgvector, queued jobs, and MCP tooling. Built and run by the team behind Laravel GPT.",
+    eyebrow: "AI Integration",
+    icon: "ph:brain-duotone",
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: "Services", href: "/laravel-services/" },
+      { label: "Laravel AI Integration", href: "/laravel-ai-integration/" },
+    ],
+    heroPrefix: "Laravel",
+    heroAccent: "AI Integration",
+    heroSuffix: "for Real Applications",
+    heroLead:
+      "Most Laravel teams do not need a new AI platform. They need one useful feature inside the app they already run: a support assistant that reads their own docs, a draft generator, a classifier on incoming tickets. This page explains how we add those features so they are queued, logged, testable and affordable to run.",
+    stats: [
+      { value: "API", label: "OpenAI and other model providers" },
+      { value: "RAG", label: "retrieval over your data" },
+      { value: "Queues", label: "background AI jobs" },
+      { value: "MCP", label: "tool access for agents" },
+    ],
+    introTitle: "AI is a feature of your app, not a separate project",
+    introParagraphs: [
+      "A model call is just an external API call with unusual failure modes: it is slow, it costs money per request, its output varies, and the provider can change behaviour under you. Laravel already has the right tools for that kind of dependency: queues, retries, rate limiting, events, caching and tests. Good AI integration uses them instead of calling a model from a controller and leaving failures to chance.",
+      "We build and operate our own AI products, including Laravel GPT, a multi-agent platform, and the AI content tools in Laravel Social. The patterns on this page come from running that software, not from a slide deck. We do not publish client counts or accuracy figures here, because we would rather show you the approach and agree measurable goals with you for your own use case.",
+    ],
+    sections: [
+      {
+        title: "Model APIs: OpenAI and alternatives",
+        paragraphs: [
+          "The first decision is which model and which provider, and it should be reversible. We wrap provider calls behind a small service class so that switching between OpenAI, another hosted model or a self-hosted model is a configuration change and a test run, not a rewrite. Prompts live in versioned files, not scattered strings, so you can see what changed when behaviour changes.",
+          "Every call gets a timeout, a retry policy, a cost and token log, and a fallback path for when the provider is down. For user-facing features we stream responses where it helps and show a clear state when it does not.",
+        ],
+        bullets: [
+          "Provider wrapper with timeouts, retries and fallbacks.",
+          "Versioned prompts and structured (JSON) outputs with validation.",
+          "Per-request token and cost logging.",
+          "Rate limits and budgets per user or tenant.",
+        ],
+      },
+      {
+        title: "Retrieval over your own data (RAG and pgvector)",
+        paragraphs: [
+          "When an assistant must answer from your documents, tickets or product data, retrieval-augmented generation is usually the right shape. In a Laravel app on PostgreSQL we can keep embeddings next to the source rows with the pgvector extension, which avoids running a separate vector database for small and mid-sized datasets. Larger or more specialised needs can use a dedicated vector store.",
+          "The hard part is not the vector query. It is chunking sensible units, keeping the index in sync when content changes, respecting who is allowed to see what, and measuring whether answers are actually grounded. We build those pieces and give you a small evaluation set so quality changes are visible.",
+        ],
+      },
+      {
+        title: "Queues, jobs and reliability",
+        paragraphs: [
+          "AI work belongs in the background. We run it through Laravel queues with Horizon, make jobs idempotent, and store results and errors so a failed call can be retried without double charging or duplicate emails. Long-running agent tasks report progress through events so the interface stays honest about what is happening.",
+        ],
+      },
+      {
+        title: "MCP and tool access for agents",
+        paragraphs: [
+          "If you want an agent to do things as well as answer questions, it needs controlled access to your application. The Model Context Protocol (MCP) gives a standard way to expose specific, permissioned actions as tools. We scope each tool narrowly, authenticate it like any other API client, log every call, and keep destructive actions behind explicit confirmation.",
+        ],
+      },
+      {
+        title: "Privacy, cost and what we will say no to",
+        paragraphs: [
+          "We will tell you when AI is the wrong tool, for example when a rule or a database query does the job reliably. We also agree up front what data may leave your systems, which provider terms apply, and whether a self-hosted model is a better fit. For regulated data we start with a data-flow review before any build. Pricing depends on scope; we quote after a short discovery call rather than publishing a rate card.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can you add AI to a Laravel application we already run?",
+        answer:
+          "Yes. Most work is inside existing applications: a model service layer, queued jobs, and one or two focused features. We start with a short review of the codebase and the feature you want.",
+      },
+      {
+        question: "Do we need a vector database for RAG?",
+        answer:
+          "Often not. For small and mid-sized datasets on PostgreSQL, the pgvector extension keeps embeddings beside your data. We recommend a dedicated vector store only when the size or query needs justify it.",
+      },
+      {
+        question: "Which AI providers do you work with?",
+        answer:
+          "OpenAI is the most common starting point, and we design the integration so providers can be swapped, including self-hosted models where data privacy requires it.",
+      },
+      {
+        question: "Can you show examples of your AI work?",
+        answer:
+          "Yes. Laravel GPT and Laravel Social are our own products with AI features, and we can walk you through how they are built. Client work is shared under the terms of each engagement.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/software/laravel-gpt/", label: "Laravel GPT", icon: "ph:robot-duotone" },
+      { href: "/software/laravel-social/", label: "Laravel Social", icon: "ph:share-network-duotone" },
+      { href: "/ai-digital-transformation/", label: "AI Digital Transformation", icon: "ph:brain-duotone" },
+      { href: "/laravel-api-integration-services/", label: "API Integration Services", icon: "ph:plugs-connected-duotone" },
+    ],
+    ctaTitle: "Tell us the one AI feature you want in your app",
+    ctaText:
+      "Send a short description of the feature and your stack. We will reply with whether AI is the right fit, a suggested approach, and a scoped plan.",
+    ctaPrimaryLabel: "Discuss an AI Feature",
+    ctaPrimaryHref: "/contact/",
+    ctaSecondaryLabel: "See Laravel GPT",
+    ctaSecondaryHref: "/software/laravel-gpt/",
+    serviceSchema: {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      serviceType: "Laravel AI Integration",
+      provider: {
+        "@type": "Organization",
+        name: "Laravel Company",
+        url: "https://laravelcompany.com",
+      },
+      description:
+        "Adding model APIs, retrieval over private data, queued AI jobs and MCP tool access to existing Laravel applications.",
     },
   },
 
