@@ -201,6 +201,10 @@
 # over static assets and /x/* matches /x/ itself, so _redirects splats loop on
 # their own section index. The middleware redirects only on a real 404.
 
+# Archive page 1 lives at /blog/ (paginate puts it at the root), so /blog/1/ is not a page.
+/blog/1 https://laravelcompany.com/blog/ 301
+/blog/1/ https://laravelcompany.com/blog/ 301
+
 # Legacy pre-rebuild site slugs (GSC Page-indexing 404 validation failed 2026-11-24,
 # ~1k root-level URLs from the old VoIP/Android/tutorials site still crawled from old
 # links, both slash variants). 301 to the closest live page: exact-topic blog matches
