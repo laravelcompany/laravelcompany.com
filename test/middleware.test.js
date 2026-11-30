@@ -101,3 +101,10 @@ test('out-of-range blog archive pages stay a real 404 instead of redirecting to 
   assert.equal(sectionFallbackFor('/blog/586-how-to-execute-stored-procedure/'), '/blog/');
   assert.equal(sectionFallbackFor('/blog/dropped-slug/'), '/blog/');
 });
+
+test('/blog/1/ redirects to /blog/ because archive page 1 lives at the section root (#53)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const rules = readFileSync('public/_redirects', 'utf8');
+  assert.match(rules, /^\/blog\/1 https:\/\/laravelcompany\.com\/blog\/ 301$/m);
+  assert.match(rules, /^\/blog\/1\/ https:\/\/laravelcompany\.com\/blog\/ 301$/m);
+});
