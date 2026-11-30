@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
+import { buildBreadcrumbSchema } from "../utils/breadcrumbSchema.mjs";
 
 interface Breadcrumb {
   label: string;
@@ -91,9 +92,13 @@ const faqSchema = {
     },
   })),
 };
+
+// Built from the same array the visible breadcrumb trail renders.
+const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
 ---
 
 <Layout title={title} description={description}>
+  {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
