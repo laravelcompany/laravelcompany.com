@@ -65,7 +65,12 @@ export function redirectFor(pathname, search = "") {
   return null;
 }
 
+// /blog/<n>/ is a paginated archive page. When n is out of range the origin
+// 404s; that must stay a real 404 rather than a redirect to /blog/ (soft-404).
+const BLOG_ARCHIVE_PAGE = /^\/blog\/\d+\/?$/;
+
 export function sectionFallbackFor(pathname) {
+  if (BLOG_ARCHIVE_PAGE.test(pathname)) return null;
   for (const [pattern, target] of FALLBACK_MAP) {
     if (pattern.test(pathname)) return target;
   }

@@ -91,3 +91,13 @@ test('no redirect loop on versioned docs output', () => {
   assert.ok(once);
   assert.equal(redirectFor(once), null, `${once} must not redirect again`);
 });
+
+test('out-of-range blog archive pages stay a real 404 instead of redirecting to /blog/ (#53)', async () => {
+  const { sectionFallbackFor } = await import('../functions/_middleware.js');
+  for (const p of ['/blog/803/', '/blog/803', '/blog/9999/', '/blog/0/']) {
+    assert.equal(sectionFallbackFor(p), null, p);
+  }
+  // article slugs (number-prefixed) and dropped slugs keep the fallback
+  assert.equal(sectionFallbackFor('/blog/586-how-to-execute-stored-procedure/'), '/blog/');
+  assert.equal(sectionFallbackFor('/blog/dropped-slug/'), '/blog/');
+});
