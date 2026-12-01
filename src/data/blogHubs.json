@@ -1,0 +1,40 @@
+[
+  {
+    "title": "Laravel migrations",
+    "posts": [
+      "42-how-can-i-run-specific-migration-in-laravel",
+      "22-laravel-migrate-specific-files-from-migrations",
+      "24-rollback-one-specific-migration-in-laravel",
+      "9096-remove-specific-migration-in-laravel",
+      "1001-what-does-ondeletecascade-mean",
+      "1002-laravel-migration-array-type-store-array-in-databa",
+      "3256-laravel-generate-migration-from-existing-model",
+      "5148-how-do-laravel-migrations-work"
+    ]
+  },
+  {
+    "title": "419 Page Expired and CSRF",
+    "posts": [
+      "5218-laravel-419-page-expired-works-on-local",
+      "780-419-page-expired-in-laravel-even-after-adding-csrf",
+      "8467-how-do-i-fix-419-page-expired-error-in-a-laravel-8",
+      "1215-how-to-solve-csrf-token-mismatch-in-laravel",
+      "19-laravel-csrf-token-mismatch-for-ajax-post-request",
+      "4997-csrf-token-mismatch-for-every-post-request-laravel",
+      "6975-what-is-the-point-of-x-csrf-token-or-x-xsrf-token-"
+    ]
+  },
+  {
+    "title": "OAuth, JWT and Sanctum",
+    "posts": [
+      "4110-oauth-or-jwt-which-one-to-use-and-why",
+      "2880-laravel-passport-vs-jwt-vs-oauth2-vs-auth0",
+      "5173-i-dont-understand-jwt-refresh-tokens-behaviour-lar",
+      "8041-why-am-i-getting-a-csrf-token-mismatch-with-larave",
+      "2444-csrf-token-mismatch-laravel-sanctum-and-angular-ht",
+      "7711-laravel-sanctum-and-cookie-based-session-security",
+      "2865-laravel-sanctum-how-to-configure-the-expiration-da",
+      "3773-laravel-sanctum-login"
+    ]
+  }
+]
