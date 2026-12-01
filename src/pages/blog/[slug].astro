@@ -8,6 +8,7 @@ import logoSrc from "../../assets/logo.svg";
 import { marked } from "marked";
 import { demoteH1Html } from "../../utils/demoteH1Html.mjs";
 import { enrichCodeBlocks } from "../../utils/codeHighlighter";
+import { buildRelatedPosts } from "../../utils/relatedPosts.mjs";
 
 function isMarkdown(content: string): boolean {
   const trimmed = content.trimStart();
@@ -22,13 +23,23 @@ marked.setOptions({
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
+  const titleById = new Map(posts.map((p) => [p.id, p.data.title]));
+  const relatedById = buildRelatedPosts(
+    posts.map((p) => ({ id: p.id, title: p.data.title })),
+  );
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: {
+      post,
+      related: (relatedById.get(post.id) || []).map((id) => ({
+        id,
+        title: titleById.get(id),
+      })),
+    },
   }));
 }
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const { data } = post;
 
 // Many imported posts embed generator labels in the content itself: a
@@ -148,6 +159,21 @@ const articleSchema = {
         <Fragment set:html={renderedContent} />
       </div>
     </article>
+
+    {related.length > 0 && (
+      <aside class="max-w-3xl mx-auto mt-16 pt-8 border-t border-white/10" aria-labelledby="related-posts-heading">
+        <h2 id="related-posts-heading" class="text-xl font-bold mb-4">Related questions</h2>
+        <ul class="space-y-2">
+          {related.map((r) => (
+            <li>
+              <a href={`/blog/${r.id}/`} class="text-payflo-purple hover:text-white transition-colors">
+                {r.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
   </main>
   <BlogLeadscaptainPopup />
 </Layout>
