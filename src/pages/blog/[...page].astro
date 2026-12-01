@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import logoSrc from "../../assets/logo.svg";
+import blogHubs from "../../data/blogHubs.json";
 
 export async function getStaticPaths({ paginate }) {
   const allPosts = await getCollection("blog");
@@ -16,6 +17,18 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { page } = Astro.props;
+const allBlogPosts = page.currentPage === 1 ? await getCollection("blog") : [];
+const titleById = new Map(allBlogPosts.map((p) => [p.id, p.data.title]));
+const hubs = page.currentPage === 1
+  ? blogHubs
+      .map((hub) => ({
+        title: hub.title,
+        posts: hub.posts
+          .filter((id) => titleById.has(id))
+          .map((id) => ({ id, title: titleById.get(id) })),
+      }))
+      .filter((hub) => hub.posts.length > 0)
+  : [];
 const sortedPosts = page.data;
 
 function getPageNumbers(current: number, last: number): (number | "...")[] {
@@ -54,6 +67,26 @@ const pageNumbers = getPageNumbers(page.currentPage, page.lastPage);
       <p class="text-xl text-white/70 mb-12 text-center animate-on-scroll max-w-2xl mx-auto">
         Insights, guides, and best practices from the Laravel Company team.
       </p>
+
+      {hubs.length > 0 && (
+        <section class="mb-12" aria-labelledby="popular-fixes-heading">
+          <h2 id="popular-fixes-heading" class="text-2xl font-bold mb-6 text-center">Popular Laravel fixes</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {hubs.map((hub) => (
+              <div class="glass-card p-6">
+                <h3 class="text-lg font-semibold mb-3">{hub.title}</h3>
+                <ul class="space-y-2 text-sm">
+                  {hub.posts.map((post) => (
+                    <li>
+                      <a href={`/blog/${post.id}/`} class="text-payflo-purple hover:text-white transition-colors">{post.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {sortedPosts.map((post, index) => (
