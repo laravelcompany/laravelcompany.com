@@ -104,17 +104,17 @@ const pageNumbers = getPageNumbers(page.currentPage, page.lastPage);
             <div class="p-6">
               <div class="flex flex-wrap gap-2 mb-3">
                 {prompt.data.type && (
-                  <span class="text-xs px-2.5 py-1 rounded-full bg-payflo-purple/20 text-payflo-purple font-medium">
+                  <span class="text-xs px-2.5 py-1 rounded-full bg-payflo-purple/20 text-violet-300 font-medium">
                     {prompt.data.type}
                   </span>
                 )}
                 {prompt.data.forDevs && (
-                  <span class="text-xs px-2.5 py-1 rounded-full bg-payflo-blue/20 text-payflo-blue font-medium">
+                  <span class="text-xs px-2.5 py-1 rounded-full bg-payflo-blue/20 text-blue-300 font-medium">
                     For developers
                   </span>
                 )}
               </div>
-              <h2 class="text-lg font-semibold text-white mb-2 group-hover:text-payflo-purple transition-colors">
+              <h2 class="text-lg font-semibold text-white mb-2 group-hover:text-violet-300 transition-colors">
                 {prompt.data.act}
               </h2>
               <p class="text-sm text-white/60 mb-4 line-clamp-2">
@@ -196,7 +196,7 @@ const pageNumbers = getPageNumbers(page.currentPage, page.lastPage);
     results.innerHTML = matches.slice(0, visible).map(p => `
       <a href="/prompts/${encodeURIComponent(p.slug)}/" class="group glass-card p-6 hover:border-payflo-purple/50 transition-colors">
         <div class="text-xs text-violet-300 mb-3">${escape(p.type)}${p.forDevs ? ' · For developers' : ''}</div>
-        <h2 class="text-lg font-semibold mb-2 group-hover:text-payflo-purple">${escape(p.act)}</h2>
+        <h2 class="text-lg font-semibold mb-2 group-hover:text-violet-300">${escape(p.act)}</h2>
         <p class="text-sm text-white/60 line-clamp-2 mb-4">${escape(p.excerpt)}</p>
         ${p.contributor ? `<p class="text-xs text-white/40">by ${escape(p.contributor)}</p>` : ''}
       </a>`).join('');
