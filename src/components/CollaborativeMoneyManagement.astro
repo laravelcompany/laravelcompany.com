@@ -62,18 +62,6 @@ const hostsSchema = {
     "description": host.description
   }))
 };
-
-const statsSchema = {
-  "@context": "https://schema.org",
-  "@type": "Dataset",
-  "name": "Open Finance Consortium Impact",
-  "description": "Statistics showing the collective impact of the Open Finance Consortium",
-  "variableMeasured": stats.map(stat => ({
-    "@type": "StatisticalVariable",
-    "name": stat.label,
-    "value": stat.number
-  }))
-};
 ---
 
 <section class="py-20 relative overflow-hidden">
@@ -161,4 +149,3 @@ const statsSchema = {
 <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
 <script type="application/ld+json" set:html={JSON.stringify(choiceCardsSchema)} />
 <script type="application/ld+json" set:html={JSON.stringify(hostsSchema)} />
-<script type="application/ld+json" set:html={JSON.stringify(statsSchema)} />
