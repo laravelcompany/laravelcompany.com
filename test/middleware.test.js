@@ -108,3 +108,44 @@ test('/blog/1/ redirects to /blog/ because archive page 1 lives at the section r
   assert.match(rules, /^\/blog\/1 https:\/\/laravelcompany\.com\/blog\/ 301$/m);
   assert.match(rules, /^\/blog\/1\/ https:\/\/laravelcompany\.com\/blog\/ 301$/m);
 });
+
+test('legacy sections from the 2026-12-07 GSC export fall back to the closest live section', async () => {
+  const { sectionFallbackFor } = await import('../functions/_middleware.js');
+  assert.equal(sectionFallbackFor('/blogs/ios-voip-tutorial-callkit-and-pushkit/'), '/blog/');
+  assert.equal(sectionFallbackFor('/tech-blogs/package-dependency-management-in-flutter'), '/blog/');
+  assert.equal(sectionFallbackFor('/knowledge-base/amazon-sns-sms-filtering'), '/docs/');
+  assert.equal(sectionFallbackFor('/documentation/ios-integration'), '/docs/');
+  assert.equal(sectionFallbackFor('/packages/laravel-sms'), '/open-source/');
+  assert.equal(sectionFallbackFor('/developer-resources/android-database-management'), '/resources/');
+  assert.equal(sectionFallbackFor('/tools/gitignore-generator'), '/resources/');
+  assert.equal(sectionFallbackFor('/magento/attribute-management'), '/magento-agency-london/');
+  assert.equal(sectionFallbackFor('/magento-2-extensions/google-analytics-pro.html'), '/magento-agency-london/');
+  assert.equal(sectionFallbackFor('/extensions/magento2-email-log'), '/magento-agency-london/');
+  assert.equal(sectionFallbackFor('/faq/android-development'), '/faq/');
+  assert.equal(sectionFallbackFor('/shop/fishpig'), '/shop/');
+  assert.equal(sectionFallbackFor('/support/downloads/gsm-modules'), '/blog/');
+  assert.equal(sectionFallbackFor('/api/register'), null);
+});
+
+test('legacy root-level slugs fall back only after a 404, live pages win', async () => {
+  const { sectionFallbackFor } = await import('../functions/_middleware.js');
+  // keyword families from the pre-rebuild tutorial site
+  assert.equal(sectionFallbackFor('/magento-database-configuration'), '/magento-agency-london/');
+  assert.equal(sectionFallbackFor('/magento-database-configuration/'), '/magento-agency-london/');
+  assert.equal(sectionFallbackFor('/asterisk-net-tutorials'), '/blog/');
+  assert.equal(sectionFallbackFor('/ios-voip-development-linphone-sdk'), '/blog/');
+  assert.equal(sectionFallbackFor('/drupal-8-theming-guide'), '/blog/');
+  // exact slugs with a closer live page
+  assert.equal(sectionFallbackFor('/consulting'), '/laravel-consulting/');
+  assert.equal(sectionFallbackFor('/consulting/'), '/laravel-consulting/');
+  assert.equal(sectionFallbackFor('/migrating-to-laravel'), '/laravel-migration-services/');
+  assert.equal(sectionFallbackFor('/hosting'), '/laravel-aws-deployment-services/');
+  // app endpoints and junk stay real 404s
+  for (const p of ['/admin', '/console', '/signup', '/confirm', '/api', '/large-file.txt', '/wap_content.html']) {
+    assert.equal(sectionFallbackFor(p), null, p);
+  }
+  // live single-segment pages are never fallback targets
+  for (const p of ['/contact', '/contact/', '/team', '/network']) {
+    assert.equal(sectionFallbackFor(p), null, p);
+  }
+});

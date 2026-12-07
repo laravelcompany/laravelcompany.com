@@ -14,10 +14,18 @@ export function getStaticPaths() {
 }
 const { p, shelfName } = Astro.props;
 const url = new URL(`/books/${p.category}/${itemSlug(p.item_id)}/`, Astro.site ?? "https://laravelcompany.com").href;
+// GSC Product snippets / Merchant listings warnings (2026-12-01): only real
+// feed data goes into the markup. description comes from the eBay-supplied
+// summary; availability is InStock because the daily-refreshed feed only
+// carries listings that were buyable on eBay at export time (the page copy
+// says the same). aggregateRating / review / gtin / return and shipping
+// policies are deliberately omitted: the feed has no real values for them
+// and inventing them would be fake data.
 const ld = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.title,
+    ...(p.short_description && { description: p.short_description }),
     ...(p.image_url && { image: p.image_url }),
     url,
     offers: {
@@ -25,6 +33,7 @@ const ld = {
         price: p.price,
         priceCurrency: p.currency,
         url: p.affiliate_url,
+        availability: "https://schema.org/InStock",
         itemCondition: /new/i.test(p.condition) ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition",
     },
 };
