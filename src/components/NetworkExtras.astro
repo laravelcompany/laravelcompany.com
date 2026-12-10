@@ -3,20 +3,20 @@
 // Behaviour per Stefan's brief of 2026-09-28: bottom-right card, links to leadscaptain.com,
 // closing also opens the link in a new tab, GA events for view/click/close.
 const partners = [
-  { host: 'laravelcompany.com', name: 'Laravel Company', about: 'Laravel development agency' },
-  { host: 'laravelmail.com', name: 'Laravel Mail', about: 'Self-hosted email marketing' },
-  { host: 'laravelseo.com', name: 'Laravel SEO', about: 'SEO reports and tools' },
-  { host: 'laravelsocial.com', name: 'Laravel Social', about: 'Social media scheduler' },
-  { host: 'laravelsms.com', name: 'Laravel SMS', about: 'SMS for Laravel' },
-  { host: 'laravelvoip.com', name: 'Laravel VoIP', about: 'VoIP telephony' },
-  { host: 'laravelgpt.com', name: 'Laravel GPT', about: 'Self-hosted AI infrastructure' },
-  { host: 'laravelcart.com', name: 'Laravel Cart', about: 'Modular commerce for Laravel' },
-  { host: 'laravelbooking.com', name: 'Laravel Booking', about: 'Self-hosted booking system' },
-  { host: 'laravelgit.com', name: 'Laravel Git', about: 'Self-hosted Git for Laravel teams' },
-  { host: 'drupalcompany.com', name: 'Drupal Company', about: 'Drupal development' },
-  { host: 'magentocompany.com', name: 'Magento Company', about: 'Magento development' },
-  { host: 'phpteacher.com', name: 'PHP Teacher', about: 'Learn PHP for free' },
-  { host: 'balcanphp.com', name: 'Balcan PHP', about: 'PHP and web conference' },
+  { host: 'laravelcompany.com', name: 'Laravel Company', about: 'Laravel development agency', logo: '/network-logos/laravelcompany.com.svg' },
+  { host: 'laravelmail.com', name: 'Laravel Mail', about: 'Self-hosted email marketing', logo: '/network-logos/laravelmail.com.svg' },
+  { host: 'laravelseo.com', name: 'Laravel SEO', about: 'SEO reports and tools', logo: '/network-logos/laravelseo.com.svg' },
+  { host: 'laravelsocial.com', name: 'Laravel Social', about: 'Social media scheduler', logo: '/network-logos/laravelsocial.com.svg' },
+  { host: 'laravelsms.com', name: 'Laravel SMS', about: 'SMS for Laravel', logo: '/network-logos/laravelsms.com.png' },
+  { host: 'laravelvoip.com', name: 'Laravel VoIP', about: 'VoIP telephony', logo: '/network-logos/laravelvoip.com.png' },
+  { host: 'laravelgpt.com', name: 'Laravel GPT', about: 'Self-hosted AI infrastructure', logo: '/network-logos/laravelgpt.com.svg' },
+  { host: 'laravelcart.com', name: 'Laravel Cart', about: 'Modular commerce for Laravel', logo: '/network-logos/laravelcart.com.png' },
+  { host: 'laravelbooking.com', name: 'Laravel Booking', about: 'Self-hosted booking system', logo: '/network-logos/laravelbooking.com.svg' },
+  { host: 'laravelgit.com', name: 'Laravel Git', about: 'Self-hosted Git for Laravel teams', logo: '/network-logos/laravelgit.com.svg' },
+  { host: 'drupalcompany.com', name: 'Drupal Company', about: 'Drupal development', logo: '/network-logos/drupalcompany.com.png' },
+  { host: 'magentocompany.com', name: 'Magento Company', about: 'Magento development', logo: '/network-logos/magentocompany.com.png' },
+  { host: 'phpteacher.com', name: 'PHP Teacher', about: 'Learn PHP for free', logo: '/network-logos/phpteacher.com.ico' },
+  { host: 'balcanphp.com', name: 'Balcan PHP', about: 'PHP and web conference', logo: '/network-logos/balcanphp.com.svg' },
 ];
 ---
 
@@ -25,7 +25,7 @@ const partners = [
     <p class="lc-net-title">Our network</p>
     <ul class="lc-net-list">
       {partners.map((p) => (
-        <li data-host={p.host}><a href={`https://${p.host}`} rel="noopener" title={p.about}><strong>{p.name}</strong><span>{p.about}</span></a></li>
+        <li data-host={p.host}><a href={`https://${p.host}`} rel="noopener" title={p.about}><img src={p.logo} alt="" width="28" height="28" loading="lazy" /><span class="lc-net-text"><strong>{p.name}</strong><span>{p.about}</span></span></a></li>
       ))}
     </ul>
   </div>
@@ -44,8 +44,10 @@ const partners = [
   .lc-net-inner{max-width:80rem;margin:0 auto;padding:2rem 1.25rem}
   .lc-net-title{margin:0 0 1rem;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;font-weight:700}
   .lc-net-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem}
-  .lc-net-list a{display:block;padding:.65rem .8rem;border:1px solid rgba(255,255,255,.1);border-radius:.6rem;text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
+  .lc-net-list a{display:flex;align-items:center;gap:.6rem;padding:.65rem .8rem;border:1px solid rgba(255,255,255,.1);border-radius:.6rem;text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
   .lc-net-list a:hover{border-color:#8b5cf6;background:rgba(139,92,246,.1)}
+  .lc-net-list img{width:28px;height:28px;border-radius:6px;object-fit:contain;flex:none;background:#0b1020}
+  .lc-net-list .lc-net-text{display:block;min-width:0}
   .lc-net-list strong{display:block;color:#fff;font-size:.9rem}
   .lc-net-list span{display:block;font-size:.78rem;color:#94a3b8;margin-top:.1rem}
   .lc-card{position:fixed;right:20px;bottom:20px;z-index:2147483000;width:300px;max-width:calc(100vw - 40px);padding:14px;border-radius:16px;background:rgba(15,23,42,.96);border:1px solid #1e293b;box-shadow:0 20px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}
