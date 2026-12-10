@@ -5,6 +5,22 @@ import { Image } from "astro:assets";
 import logoSrc from "../assets/logo.svg";
 import leadsCaptainLogo from "../assets/logos/leads-captain.png";
 
+// Partner network list, moved here from the old "Our network" strip (per Stefan, 2026-12-10).
+// Markup, classes and data-host self-hide behaviour are unchanged; the hide script and the
+// list styles stay in NetworkExtras.astro.
+const partners = [
+  { host: 'laravelcompany.com', name: 'Laravel Company', about: 'Laravel development agency', logo: '/network-logos/laravelcompany.com.svg' },
+  { host: 'laravelmail.com', name: 'Laravel Mail', about: 'Self-hosted email marketing', logo: '/network-logos/laravelmail.com.svg' },
+  { host: 'laravelseo.com', name: 'Laravel SEO', about: 'SEO reports and tools', logo: '/network-logos/laravelseo.com.svg' },
+  { host: 'laravelsocial.com', name: 'Laravel Social', about: 'Social media scheduler', logo: '/network-logos/laravelsocial.com.svg' },
+  { host: 'laravelsms.com', name: 'Laravel SMS', about: 'SMS for Laravel', logo: '/network-logos/laravelsms.com.png' },
+  { host: 'laravelvoip.com', name: 'Laravel VoIP', about: 'VoIP telephony', logo: '/network-logos/laravelvoip.com.png' },
+  { host: 'laravelgpt.com', name: 'Laravel GPT', about: 'Self-hosted AI infrastructure', logo: '/network-logos/laravelgpt.com.svg' },
+  { host: 'laravelcart.com', name: 'Laravel Cart', about: 'Modular commerce for Laravel', logo: '/network-logos/laravelcart.com.png' },
+  { host: 'laravelbooking.com', name: 'Laravel Booking', about: 'Self-hosted booking system', logo: '/network-logos/laravelbooking.com.svg' },
+  { host: 'laravelgit.com', name: 'Laravel Git', about: 'Self-hosted Git for Laravel teams', logo: '/network-logos/laravelgit.com.svg' },
+];
+
 const products = [
   { name: "Laravel SEO", href: "/software/laravel-seo/", logo: "/logos/laravel-seo.svg" },
   { name: "Laravel GPT", href: "/software/laravel-gpt/", logo: "/logos/laravel-gpt.svg" },
@@ -45,6 +61,15 @@ const socials = [
           <Image src={leadsCaptainLogo} alt="" width={40} height={40} class="h-10 w-10 rounded-lg" />
           <span class="text-sm font-semibold text-white/80 group-hover:text-white transition-colors">LeadsCaptain</span>
         </a>
+      </div>
+
+      <!-- Partner network list (moved from the removed "Our network" section) -->
+      <div class="mt-12 text-left">
+        <ul class="lc-net-list">
+          {partners.map((p) => (
+            <li data-host={p.host}><a href={`https://${p.host}`} rel="noopener" title={p.about}><img src={p.logo} alt="" width="28" height="28" loading="lazy" /><span class="lc-net-text"><strong>{p.name}</strong><span>{p.about}</span></span></a></li>
+          ))}
+        </ul>
       </div>
     </div>
 
