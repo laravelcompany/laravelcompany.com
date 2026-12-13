@@ -1,0 +1,32 @@
+name: Verify LeadsCaptain homepage removal (no deploy)
+on:
+  push:
+    branches: [verify/homepage-leadscaptain-ad]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npm test && python3 -m unittest discover -s tests -p 'test_*.py' && python3 -m unittest discover tools/ebay-books/tests
+      - run: npm run build
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+      - name: Confirm homepage scope
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          homepage = Path('dist/index.html').read_text()
+          secondary = Path('dist/software/leads-captain/index.html').read_text()
+          assert 'id="lc-net-card"' not in homepage
+          assert 'id="lc-net-card"' in secondary
+          assert 'https://pensiuneamorii.ro/embeds/winter-modal.js' in homepage
+          assert 'href="/software/leads-captain/"' in homepage
+          PY
