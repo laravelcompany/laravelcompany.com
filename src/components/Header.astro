@@ -2,6 +2,10 @@
 import { Image } from "astro:assets";
 import logoSrc from "../assets/logo.svg";
 import AlgoliaDocSearch from "./search/AlgoliaDocSearch";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+
+interface Props { showWhatsApp?: boolean }
+const { showWhatsApp = false } = Astro.props;
 
 interface NavItem {
     name: string;
@@ -139,8 +143,9 @@ function isActive(href: string): boolean {
             }
         </nav>
 
-        <div class="flex items-center space-x-4">
+        <div class="flex items-center gap-2 xl:gap-4">
             <AlgoliaDocSearch client:only="react" />
+            {showWhatsApp && <button type="button" data-whatsapp-open aria-haspopup="dialog" aria-controls="company-whatsapp-dialog" aria-label="WhatsApp" class="whatsapp-nav hidden lg:inline-flex"><WhatsAppIcon /><span class="hidden xl:inline">WhatsApp</span></button>}
             <a
                 href="/contact/"
                 class="btn btn-primary focus:outline-none focus:ring-2 focus:ring-payflo-purple focus:ring-offset-2 hidden lg:inline-flex"
@@ -205,6 +210,7 @@ function isActive(href: string): boolean {
                         </div>
                     ))
                 }
+                {showWhatsApp && <button type="button" data-whatsapp-open aria-haspopup="dialog" aria-controls="company-whatsapp-dialog" class="mobile-menu-item whatsapp-nav"><WhatsAppIcon /> WhatsApp</button>}
                 <a href="/contact/" class="mobile-menu-cta">Work with us</a>
             </nav>
         </div>
@@ -212,6 +218,13 @@ function isActive(href: string): boolean {
 </header>
 
 <style>
+    .whatsapp-nav { align-items: center; justify-content: center; gap: .4rem; white-space: nowrap; min-height: 2.75rem; min-width: 2.75rem; }
+    .whatsapp-nav:not(.mobile-menu-item) { border: 1px solid #80d9b569; border-radius: .55rem; padding: .45rem .65rem; color: #ddfaed; font-size: .85rem; font-weight: 600; }
+    .whatsapp-nav:hover, .whatsapp-nav:focus-visible { background: #14675b; }
+    .whatsapp-nav:focus-visible { outline: 2px solid #a4e7c6; outline-offset: 2px; }
+    .whatsapp-nav :global(svg) { width: 1.15rem; height: 1.15rem; }
+    .whatsapp-nav.mobile-menu-item { display: flex; justify-content: flex-start; }
+
     /* Hamburger menu styles */
     /* .glass-card sets padding:2rem which collapses the 40px button content box to 0 and hides the lines */
     #menu-toggle {

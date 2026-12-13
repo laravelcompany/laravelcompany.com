@@ -41,6 +41,11 @@
   </p>
 </div>
 
+<style is:global>
+  html:has(whatsapp-contact) #lc-popup-card { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.75rem); }
+  html:has(dialog#company-whatsapp-dialog[open]) #lc-popup-card { visibility: hidden; }
+</style>
+
 <script>
   const LC_POPUP_KEY = "lc-popup-dismissed";
   function lcTrack(eventName, params) {
