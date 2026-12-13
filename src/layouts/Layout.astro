@@ -3,7 +3,10 @@ import { ViewTransitions } from "astro:transitions";
 import { getImage } from "astro:assets";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import WhatsAppContact from "../components/WhatsAppContact.astro";
+import { whatsappContactConfig } from "../utils/whatsappContact.mjs";
 import "../styles/global.css";
+const whatsapp = whatsappContactConfig(import.meta.env);
 
 const gaMeasurementId = "G-DTWW0CXPP2";
 
@@ -197,11 +200,12 @@ const faviconImg = await getImage({
       class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-1/2 focus:-translate-x-1/2 focus:z-50 focus:bg-payflo-purple focus:text-white focus:px-6 focus:py-3 focus:rounded-lg shadow-xl shadow-payflo-purple/20"
       >laravel development company</a
     >
-    <Header />
+    <Header showWhatsApp={whatsapp.visible} />
     <main id="main-content" class="flex-grow">
       <slot />
     </main>
     <Footer />
+    {whatsapp.visible && <WhatsAppContact />}
 
     <!-- Intersection Observer for animations on scroll -->
     <script is:inline defer>
