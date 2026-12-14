@@ -2,7 +2,7 @@
 import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
 
-<whatsapp-contact>
+<whatsapp-contact data-sitekey={import.meta.env.PUBLIC_WHATSAPP_VISITOR_TURNSTILE_SITEKEY ?? ""}>
   <button class="launch" type="button" data-whatsapp-open aria-label="Open WhatsApp chat" aria-haspopup="dialog" aria-controls="company-whatsapp-dialog">
     <WhatsAppIcon />
   </button>
@@ -32,6 +32,7 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m3 3 19 9-19 9 2-7 10-2-10-2z"/></svg>
           </button>
         </form>
+        <div class="verification" role="group" aria-label="Send verification"></div>
         <p class="status" role="status" hidden></p>
         <div class="panel-links"><a href="/contact/">Other ways to contact us</a><a href="/privacy-policy/">Privacy</a></div>
       </footer>
@@ -40,6 +41,7 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
 </whatsapp-contact>
 
 <script>
+  import { visitorChallenge } from '../utils/visitorChallenge';
   class WhatsAppContact extends HTMLElement {
     #events?: AbortController;
     #opener?: HTMLButtonElement;
@@ -47,17 +49,23 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
     #signature = '';
     #pending = false;
     #read?: AbortController;
+    #challenge?: AbortController;
     #poll?: number;
+    #expiryTimer?: number;
+    #deadline = 0;
+    #ended = false;
+    #view = 0;
     #retry?: { id: string; message: string };
 
     connectedCallback() {
       const dialog = this.querySelector('dialog');
       const form = this.querySelector<HTMLFormElement>('.composer');
       const input = form?.querySelector('input');
+      const verification = this.querySelector<HTMLElement>('.verification');
       const send = form?.querySelector('button');
       const status = this.querySelector<HTMLElement>('.status');
       const list = this.querySelector<HTMLOListElement>('.transcript');
-      if (!dialog || !form || !input || !send || !status || !list) return;
+      if (!dialog || !form || !input || !send || !status || !list || !verification) return;
       const notice = (text = '') => { status.hidden = !text; status.textContent = text; };
       const sync = (messages: { from: 'visitor' | 'team'; text: string }[]) => {
         if (this.#signature === JSON.stringify(messages)) return;
@@ -73,17 +81,45 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
         }
         list.lastElementChild?.scrollIntoView({ block: 'nearest' });
       };
+      const end = () => {
+        if (this.#ended) return;
+        this.#ended = true;
+        this.#retry = undefined;
+        this.#read?.abort();
+        this.#challenge?.abort();
+        input.value = '';
+        input.disabled = send.disabled = true;
+        sync([]);
+        notice('This conversation expired. Reopen chat to start over.');
+      };
+      const checkDeadline = () => {
+        if (this.#deadline && Date.now() >= this.#deadline) end();
+      };
+      const showTranscript = (payload: { messages: { from: 'visitor' | 'team'; text: string }[]; expires_at: string | null }) => {
+        if (this.#ended || !this.isConnected || !dialog.open) return false;
+        const expiry = payload.expires_at === null ? 0 : Date.parse(payload.expires_at);
+        if ((payload.messages.length && !expiry) || (expiry && expiry <= Date.now())) { end(); return false; }
+        if (expiry) {
+          this.#deadline = expiry;
+          window.clearTimeout(this.#expiryTimer);
+          this.#expiryTimer = window.setTimeout(checkDeadline, Math.max(0, expiry - Date.now()));
+        } else if (this.#deadline) { end(); return false; }
+        sync(payload.messages);
+        return true;
+      };
       const load = async () => {
+        checkDeadline();
+        if (this.#ended) return;
         if (!dialog.open || this.#pending || document.hidden) return;
         this.#read?.abort();
         const read = this.#read = new AbortController();
         try {
           const response = await fetch('/api/visitor-chat', { signal: read.signal, cache: 'no-store' });
           if (read.signal.aborted) return;
-          if (response.status === 410) { sync([]); input.disabled = send.disabled = true; notice('This conversation expired. Reopen chat to start over.'); }
+          if (response.status === 410) end();
           else if (!response.ok) notice('Chat is temporarily unavailable. You can contact us another way.');
           else {
-            sync((await response.json()).messages);
+            if (!showTranscript(await response.json())) return;
             input.disabled = send.disabled = false;
             // A background read must not erase a send failure.
             if (!this.#retry) notice();
@@ -104,6 +140,8 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
         } else {
           this.#opener = trigger;
         }
+        this.#ended = false;
+        this.#view++;
         dialog.showModal();
         void load();
         this.#poll = window.setInterval(load, 15000);
@@ -111,7 +149,8 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
       form.addEventListener('submit', async event => {
         event.preventDefault();
         const message = input.value.trim();
-        if (!message || this.#pending) return;
+        checkDeadline();
+        if (!message || this.#pending || this.#ended) return;
         const retry = this.#retry;
         const id = retry?.message === message ? retry.id : crypto.randomUUID();
         this.#retry = { id, message };
@@ -119,32 +158,49 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
         this.#read?.abort();
         let expired = false;
         input.readOnly = send.disabled = true;
-        notice('Sending…');
+        const currentView = this.#view;
+        const challengeRun = this.#challenge = new AbortController();
+        notice('Verifying this send. If a challenge appears, complete it to continue.');
         try {
+          const challenge = await visitorChallenge(verification, this.dataset.sitekey ?? '', challengeRun.signal);
+          if (this.#ended || !dialog.open || currentView !== this.#view) return;
+          notice('Sending…');
           const response = await fetch('/api/visitor-chat', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message, id }), signal,
+            body: JSON.stringify({ message, id, challenge }), signal,
           });
+          if (currentView !== this.#view) return;
           if (response.ok) {
-            sync((await response.json()).messages);
+            const payload = await response.json();
+            if (currentView !== this.#view || !showTranscript(payload)) return;
             input.value = '';
             this.#retry = undefined;
             notice('Message queued. Replies will appear here.');
           } else if (response.status === 410) {
             expired = true;
-            sync([]);
-            notice('This conversation expired. Reopen chat and send again to start over.');
+            end();
           } else if (response.status === 429) notice('Please wait a moment before trying again.');
+          else if (response.status === 403) notice('Verification failed. Try again or use our contact page.');
           else notice('Could not confirm the message. Try again or use our contact page.');
         } catch {
-          if (!signal.aborted) notice('Could not confirm the message. Try again or use our contact page.');
+          if (!signal.aborted && !challengeRun.signal.aborted) notice('Verification or sending could not finish. Try again or use our contact page.');
         } finally {
           this.#pending = input.readOnly = false;
-          input.disabled = send.disabled = expired;
+          input.disabled = send.disabled = expired || this.#ended || currentView !== this.#view;
           if (dialog.open && document.activeElement === document.body) input.focus();
         }
       }, { signal });
+      document.addEventListener('visibilitychange', checkDeadline, { signal });
+      window.addEventListener('pageshow', checkDeadline, { signal });
       dialog.addEventListener('close', () => {
+        this.#view++;
+        window.clearTimeout(this.#expiryTimer);
+        if (this.#ended) this.#deadline = 0;
+        input.value = '';
+        this.#retry = undefined;
+        sync([]);
+        input.disabled = send.disabled = true;
+        this.#challenge?.abort();
         this.#read?.abort();
         window.clearInterval(this.#poll);
         this.#opener?.focus({ preventScroll: true });
@@ -157,8 +213,10 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
 
     disconnectedCallback() {
       this.#events?.abort();
+      this.#challenge?.abort();
       this.#read?.abort();
       window.clearInterval(this.#poll);
+      window.clearTimeout(this.#expiryTimer);
       this.#opener = undefined;
     }
   }
@@ -183,7 +241,9 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
   .bubble { max-width: 94%; background: #fff; border: 1px solid #d7e1da; border-radius: .25rem .8rem .8rem .8rem; padding: .65rem .85rem; font-size: .875rem; line-height: 1.45; box-shadow: 0 1px 2px #0001; }
   .bubble strong { color: #115d53; }
   .bubble p { margin-top: .25rem; }
-  .panel-footer { padding: .7rem; border-top: 1px solid #dce6e0; }
+  .panel-footer { max-height: 50dvh; overflow: auto; padding: .7rem; border-top: 1px solid #dce6e0; }
+  .verification:empty { display: none; }
+  .verification:not(:empty) { margin-top: .45rem; }
   .composer { display: flex; gap: .45rem; align-items: center; }
   .composer input { min-width: 0; height: 2.75rem; flex: 1; color: #172f2b; border: 1px solid #adbfaf; border-radius: 999px; background: #fff; padding: 0 .9rem; font-size: 1rem; }
   .composer button { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #115d53; color: #fff; flex: 0 0 auto; }
