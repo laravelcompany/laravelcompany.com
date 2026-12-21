@@ -376,14 +376,6 @@ function isActive(href: string): boolean {
     }
 </style>
 
-<style is:global>
-    /* Keep the LeadsCaptain sponsor card out of the open mobile menu */
-    html.lc-menu-open #lc-net-card,
-    html.lc-menu-open #lc-popup-card {
-        display: none !important;
-    }
-</style>
-
 <script>
     function closeMobileMenu() {
         const menu = document.getElementById("mobile-menu");
@@ -393,7 +385,6 @@ function isActive(href: string): boolean {
         btn?.classList.remove("active");
         btn?.setAttribute("aria-expanded", "false");
         document.body.style.overflow = "";
-        document.documentElement.classList.remove("lc-menu-open");
     }
 
     function toggleMobileMenu() {
@@ -405,7 +396,6 @@ function isActive(href: string): boolean {
         btn.classList.toggle("active", isOpen);
         btn.setAttribute("aria-expanded", String(isOpen));
         document.body.style.overflow = isOpen ? "hidden" : "";
-        document.documentElement.classList.toggle("lc-menu-open", isOpen);
     }
 
     // Runs on the initial load AND after every view transition so the
