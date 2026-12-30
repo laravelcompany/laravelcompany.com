@@ -109,12 +109,12 @@ const articleSchema = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <main class="py-20 px-6 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-    <nav class="flex justify-center items-center gap-2 text-sm text-white/50 mb-8 animate-on-scroll">
-      <a href="/" class="hover:text-white transition-colors">Home</a>
+    <nav class="flex flex-wrap justify-center items-center gap-x-2 gap-y-1 text-sm text-white/50 mb-8 animate-on-scroll">
+      <a href="/" class="shrink-0 whitespace-nowrap hover:text-white transition-colors">Home</a>
       <span>/</span>
-      <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+      <a href="/blog/" class="shrink-0 whitespace-nowrap hover:text-white transition-colors">Blog</a>
       <span>/</span>
-      <span class="text-white truncate max-w-[200px]">{data.title}</span>
+      <span class="min-w-0 truncate max-w-[200px] sm:max-w-[280px]">{data.title}</span>
     </nav>
 
     <article class="blog-post max-w-3xl mx-auto">
